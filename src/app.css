@@ -184,8 +184,16 @@ header img.avatar {
 
 .mobile-sidebar-content {
   display: flex;
+  height:100%;
   flex-direction: column;
   padding: 5rem 2rem 2rem;
+  /* gap: 1.5rem; */
+  justify-content: space-between;
+}
+
+.mobile-sidebar-links {
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
 }
 

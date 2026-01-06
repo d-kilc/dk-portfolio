@@ -14,11 +14,13 @@ const MobileMenu: FunctionComponent<MobileMenuProps> = ({
     {/* Menu: */}
     <div class={`mobile-sidebar ${open ? 'open' : ''}`}>
       <div class="mobile-sidebar-content">
-        <a href="#about" onClick={handleToggle}>About Me</a>
-        <a href="#education" onClick={handleToggle}>Education</a>
-        <a href="#work" onClick={handleToggle}>Experience</a>
-        <a href="#certifications" onClick={handleToggle}>Certifications</a>
-        <a href="#contact" onClick={handleToggle}>Contact</a>
+        <div class="mobile-sidebar-links">
+          <a href="#about" onClick={handleToggle}>About Me</a>
+          <a href="#education" onClick={handleToggle}>Education</a>
+          <a href="#work" onClick={handleToggle}>Experience</a>
+          <a href="#certifications" onClick={handleToggle}>Certifications</a>
+          <a href="#contact" onClick={handleToggle}>Contact</a>
+        </div>
         <div class="socials-list">
           <a href="https://www.linkedin.com/in/danielkilcullen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <i class="fab fa-linkedin"></i>
