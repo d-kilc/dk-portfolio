@@ -56,6 +56,8 @@
   font-weight: 700;
   line-height: 1;
 }
+/* Centre the capitals themselves rather than their line box. */
+.letter { text-box: trim-both cap alphabetic; }
 .square small {
   position: absolute;
   top: 7%;
@@ -200,6 +202,7 @@ h2 { margin-bottom: clamp(24px, 4vw, 40px); }
   .project:nth-child(even) { grid-template-columns: 5fr 7fr; }
   .project:nth-child(even) .project-shot { order: 1; }
   .project-shot { padding: 14px; }
+  .project-shot picture { display: block; height: 100%; }
   .project-shot img { height: 100%; object-fit: cover; object-position: 50% 0; }
   .project-text { padding: 36px 36px 40px; align-content: center; }
 }
@@ -247,3 +250,107 @@ h2 { margin-bottom: clamp(24px, 4vw, 40px); }
 @media (min-width: 900px) {
   .credential-columns { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
+
+/* ---------- About ---------- */
+.about-text { display: grid; gap: 1em; max-width: 42rem; font-size: 1.1875rem; }
+.puzzle-title { margin-top: clamp(48px, 7vw, 72px); margin-bottom: 20px; }
+.puzzle { display: grid; gap: 28px; }
+.puzzle-box { container-type: inline-size; width: 100%; max-width: 462px; }
+.puzzle-grid {
+  --c: calc(100cqi / 7);
+  display: grid;
+  grid-template: repeat(7, var(--c)) / repeat(7, var(--c));
+  font-size: calc(var(--c) * 0.54);
+}
+.puzzle .square small { font-size: max(0.6875rem, 0.36em); pointer-events: none; z-index: 1; }
+.puzzle .square input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1;
+  caret-color: transparent;
+  cursor: pointer;
+}
+.puzzle .square input:focus-visible { outline: none; }
+.puzzle .in-word { background: var(--word); }
+.puzzle .solved { color: var(--link); }
+.puzzle .here:focus-within { background: var(--blue); color: var(--on-blue); }
+
+.clues { display: grid; gap: 20px; }
+.clues h4 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 700; }
+.clue-button {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  line-height: 1.3;
+  transition: background-color 0.2s;
+}
+.clue-button:hover, .clue-button.active { background: var(--word); }
+.clue-button.solved { color: var(--link); }
+.clue-index { font-weight: 700; font-variant-numeric: tabular-nums; }
+.puzzle-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; padding-inline: 8px; }
+.puzzle-foot p { font-weight: 600; }
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 900px) {
+  .about-intro, .puzzle { display: grid; grid-template-columns: minmax(0, 462px) minmax(0, 1fr); gap: 0 64px; }
+  .puzzle { align-items: center; }
+  .about-text { padding: 8px 8px 0; }
+}
+
+/* ---------- Contact ---------- */
+.contact { padding-bottom: 32px; }
+.hello { display: grid; grid-template-columns: repeat(5, min(20%, 132px)); container-type: inline-size; }
+.hello .square {
+  aspect-ratio: 1;
+  background: var(--field-cell);
+  color: var(--field-ink);
+  outline-color: var(--field);
+  outline-width: 3px;
+  outline-offset: -1.5px;
+  font-size: min(11cqi, 80px);
+  letter-spacing: 0;
+}
+.contact-lead { max-width: 34rem; font-size: 1.25rem; line-height: 1.4; }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 40px;
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: clamp(1.375rem, 1rem + 1.7vw, 2.25rem);
+  letter-spacing: -0.01em;
+}
+.contact-links a { padding-block: 8px; }
+.contact a { color: var(--on-field); }
+.contact a:hover { text-decoration-thickness: 4px; }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: clamp(56px, 9vw, 104px);
+}
+.footer ul { display: flex; gap: 24px; }
+.footer a { display: inline-block; padding-block: 8px; }
+.footer p { padding-block: 8px; }

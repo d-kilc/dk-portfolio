@@ -2,8 +2,10 @@
 
 import jeopardy900 from './assets/jeopardy-900.webp'
 import jeopardy1600 from './assets/jeopardy-1600.webp'
+import jeopardyPhone from './assets/jeopardy-phone-800.webp'
 import jobAgent900 from './assets/job-agent-900.webp'
 import jobAgent1600 from './assets/job-agent-1600.webp'
+import jobAgentPhone from './assets/job-agent-phone-800.webp'
 
 export const email = 'daniel.kilcullen@gmail.com'
 
@@ -23,7 +25,15 @@ export type Project = {
   detail: string
   tools: string
   note: string
-  image: { small: string; large: string; width: number; height: number; alt: string }
+  image: {
+    /** The app's own phone layout, shown on narrow screens. */
+    phone: { src: string; width: number; height: number }
+    small: string
+    large: string
+    width: number
+    height: number
+    alt: string
+  }
 }
 
 export const projects: Project[] = [
@@ -36,6 +46,7 @@ export const projects: Project[] = [
     tools: 'React, TypeScript, Python, FastAPI, Postgres, AWS',
     note: 'It’s invite-only, so there’s no public demo.',
     image: {
+      phone: { src: jeopardyPhone, width: 800, height: 1050 },
       small: jeopardy900,
       large: jeopardy1600,
       width: 1600,
@@ -52,11 +63,12 @@ export const projects: Project[] = [
     tools: 'TypeScript, React, Claude, AWS Lambda, DynamoDB',
     note: 'The screenshot uses made-up companies and applications.',
     image: {
+      phone: { src: jobAgentPhone, width: 800, height: 1185 },
       small: jobAgent900,
       large: jobAgent1600,
       width: 1600,
       height: 1147,
-      alt: 'The Job Agent review screen for a sample posting, showing a fit score of 91 out of 100, strengths, gaps and an approve button.',
+      alt: 'The Job Agent review screen for a sample posting, showing one question that still needs an answer before it can be approved.',
     },
   },
 ]

@@ -8,15 +8,18 @@ const Projects = () => (
         {projects.map(p => (
           <article key={p.name} class="project">
             <div class="project-shot">
-              <img
-                src={p.image.large}
-                srcset={`${p.image.small} 900w, ${p.image.large} 1600w`}
-                sizes="(min-width: 900px) 660px, 100vw"
-                width={p.image.width}
-                height={p.image.height}
-                alt={p.image.alt}
-                loading="lazy"
-              />
+              <picture>
+                <source media="(max-width: 599px)" srcset={p.image.phone.src} width={p.image.phone.width} height={p.image.phone.height} />
+                <img
+                  src={p.image.large}
+                  srcset={`${p.image.small} 900w, ${p.image.large} 1600w`}
+                  sizes="(min-width: 900px) 660px, 100vw"
+                  width={p.image.width}
+                  height={p.image.height}
+                  alt={p.image.alt}
+                  loading="lazy"
+                />
+              </picture>
             </div>
             <div class="project-text">
               <h3>{p.name}</h3>

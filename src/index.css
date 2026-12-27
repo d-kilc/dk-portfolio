@@ -60,7 +60,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-padding-top: 84px;
+  scroll-padding-top: 64px;
   background: var(--paper);
   scrollbar-color: var(--blue) var(--paper);
   -webkit-text-size-adjust: 100%;
