@@ -80,7 +80,7 @@
 /* ---------- Hero ---------- */
 .hero h2 { font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
 .hero h2 + p { margin: 12px 0 26px; }
-.photo { object-fit: cover; object-position: 50% 20%; }
+.photo { object-fit: cover; object-position: 50% 20%; filter: grayscale(1); }
 
 @media (max-width: 899px) {
   .hero {
@@ -196,6 +196,7 @@
 .project-shot img { width: 100%; height: auto; outline: 1px solid var(--rule); }
 .project-text { display: grid; align-content: center; gap: 14px; }
 .project-text h3 { font-size: clamp(2.5rem, 4cqi, 4.25rem); }
+.code-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 @media (max-width: 899px) { .project-shot { padding-block: 24px 32px; } }
 
 /* ---------- Experience ---------- */
@@ -219,7 +220,7 @@
 .contact .soft { margin-top: 28px; }
 .contact ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--gutter); align-content: start; justify-items: start; }
 .contact li a { display: flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1.25rem; }
-.contact li a:hover, .about a:hover { text-decoration-thickness: 4px; }
+.contact li a:hover, .about a:hover, .code-link:hover { text-decoration-thickness: 4px; }
 
 /* The theme toggle swaps the halves with the same sweep. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

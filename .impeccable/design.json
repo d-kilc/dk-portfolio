@@ -118,14 +118,14 @@
     "keyCharacteristics": [
       "One seam: down the middle on wide screens, across the page on phones",
       "Big type that crosses the seam; everything else stays on its own side",
-      "Black and white only, so the photo and the project screenshots bring all the colour",
+      "Black and white throughout, photo included, so the project screenshots bring all the colour",
       "Square corners, thin rules, no shadows",
       "One typeface"
     ],
     "rules": [
       {
         "name": "The Real Colour Rule",
-        "body": "Colour comes only from the photo and the screenshots. The interface never adds any.",
+        "body": "Colour comes only from the project screenshots. The photo is black and white and the interface never adds any.",
         "section": "colors"
       }
     ],
@@ -146,6 +146,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "a0e7582716e91a1a095306b6789f86539e2a11e56ee645009c5d893efacabd91"
+    "digest": "9add02f22c895d26b41ed45cc5e1610cd25f9994f954022989c2689bbba56085"
   }
 }

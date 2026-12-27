@@ -126,7 +126,7 @@ The page is half white and half black, and Daniel's name runs across both, chang
 **Key Characteristics:**
 - One seam: down the middle on wide screens, across the page on phones
 - Big type that crosses the seam; everything else stays on its own side
-- Black and white only, so the photo and the project screenshots bring all the colour
+- Black and white throughout, photo included, so the project screenshots bring all the colour
 - Square corners, thin rules, no shadows
 - One typeface
 
@@ -140,7 +140,7 @@ Black, white and a softer grey for each.
 - **Dark mode** swaps the sides. The light side drops to #f4f4f2 with #d0d0d2 rules.
 
 ### Named Rules
-**The Real Colour Rule.** Colour comes only from the photo and the screenshots. The interface never adds any.
+**The Real Colour Rule.** Colour comes only from the project screenshots. The photo is black and white and the interface never adds any.
 
 ## Typography
 

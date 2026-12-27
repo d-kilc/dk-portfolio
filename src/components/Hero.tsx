@@ -21,11 +21,11 @@ const Hero = () => (
         sizes="(min-width: 900px) 35vw, 50vw"
         width="900"
         height="900"
-        alt="Daniel Kilcullen, smiling, in a blue checked shirt"
+        alt="Daniel Kilcullen, smiling, in a checked shirt"
       />
       <div class="hero-side on-field">
-        <h2>{intro.consultant.title}</h2>
-        <p>{intro.consultant.text}</p>
+        <h2>{intro.delivery.title}</h2>
+        <p>{intro.delivery.text}</p>
         <a class="button" href="#contact">Get in touch</a>
       </div>
       {/* Phones show one shorter introduction in place of the two sides. */}

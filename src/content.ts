@@ -22,13 +22,13 @@ export const intro = {
     title: 'Full-stack software engineer',
     text: 'I build with React, TypeScript, Python and AWS. Right now that’s a due-diligence platform for a government client.',
   },
-  consultant: {
-    title: 'Consultant at Deloitte',
-    text: 'I demo our products to prospective clients and coordinate sprint planning. Before this I led training for county officials.',
+  delivery: {
+    title: 'Experienced in client delivery',
+    text: 'At Deloitte I coordinate sprint planning and delivery, and demo our products to prospective clients. Before that I helped eight counties move to a new property tax system.',
   },
   short: {
-    title: 'Full-stack software engineer and consultant at Deloitte',
-    text: 'Right now I’m leading a due-diligence platform for a government client.',
+    title: 'Full-stack software engineer with client delivery experience',
+    text: 'At Deloitte I’m leading a due-diligence platform for a government client.',
   },
 }
 
@@ -38,6 +38,7 @@ export type Project = {
   detail: string
   tools: string
   note: string
+  repo: string
   image: {
     /** The app's own phone layout, shown on narrow screens. */
     phone: { src: string; width: number; height: number }
@@ -58,6 +59,7 @@ export const projects: Project[] = [
       'The judging allows for spelling mistakes and different ways of writing a number. Clues come from a public dataset of about 544,000, covering seasons 1 to 42.',
     tools: 'React, TypeScript, Python, FastAPI, Postgres, AWS',
     note: 'It’s invite-only, so there’s no public demo.',
+    repo: 'https://github.com/d-kilc/jeopardy',
     image: {
       phone: { src: jeopardyPhone, width: 800, height: 1050 },
       small: jeopardy900,
@@ -75,6 +77,7 @@ export const projects: Project[] = [
       'Every line it writes has to trace back to my real profile, and nothing is sent until I approve it. It has exactly one user.',
     tools: 'TypeScript, React, Claude, AWS Lambda, DynamoDB',
     note: 'The screenshot uses made-up companies and applications.',
+    repo: 'https://github.com/d-kilc/job-agent',
     image: {
       phone: { src: jobAgentPhone, width: 800, height: 1185 },
       small: jobAgent900,

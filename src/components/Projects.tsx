@@ -26,6 +26,7 @@ const Projects = () => (
           <p>{p.detail}</p>
           <p class="tools">{p.tools}</p>
           <p class="soft">{p.note}</p>
+          <p><a class="code-link" href={p.repo} aria-label={`${p.name} code on GitHub`}>Code on GitHub</a></p>
         </div>
       </article>
     ))}
