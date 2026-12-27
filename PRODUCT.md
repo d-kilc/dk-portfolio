@@ -26,7 +26,7 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 - Designed mobile-first, and must also look good on desktop (owner's requirement).
 - All copy and facts live in `src/content.ts`, except the About text in `src/components/About.tsx`.
 - Nothing about the current site is fixed: content wording, the single-page structure and the theme toggle are all open to change (confirmed by the owner).
-- Projects shown: Jeopardy! and Job Agent (chosen by the owner). Each links to its GitHub repository, which the owner will make public.
+- Projects shown: Jeopardy! and Job Agent (chosen by the owner). Each links to its GitHub repository; Job Agent's is `job-agent-public`.
 
 ## Brand Commitments
 

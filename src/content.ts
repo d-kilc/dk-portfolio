@@ -7,7 +7,7 @@ import jobAgent900 from './assets/job-agent-900.webp'
 import jobAgent1600 from './assets/job-agent-1600.webp'
 import jobAgentPhone from './assets/job-agent-phone-800.webp'
 
-export const email = 'daniel.kilcullen@gmail.com'
+export const email = 'dkilcullen25@gmail.com'
 
 export const links = {
   linkedin: 'https://www.linkedin.com/in/danielkilcullen/',
@@ -72,12 +72,12 @@ export const projects: Project[] = [
   {
     name: 'Job Agent',
     summary:
-      'Finds job postings, scores how well they fit, and drafts a resume and cover letter for each one.',
+      'Reads job postings, scores how well each one fits me and explains why, then drafts a resume and cover letter for me to review.',
     detail:
       'Every line it writes has to trace back to my real profile, and nothing is sent until I approve it. It has exactly one user.',
     tools: 'TypeScript, React, Claude, AWS Lambda, DynamoDB',
     note: 'The screenshot uses made-up companies and applications.',
-    repo: 'https://github.com/d-kilc/job-agent',
+    repo: 'https://github.com/d-kilc/job-agent-public',
     image: {
       phone: { src: jobAgentPhone, width: 800, height: 1185 },
       small: jobAgent900,

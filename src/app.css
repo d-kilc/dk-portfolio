@@ -161,14 +161,14 @@
   .title.cut > .on-field, .title .cut > .on-field { clip-path: inset(-20% -5% 0.4em -5%); }
   .title.cut > .on-page, .title .cut > .on-page { clip-path: inset(0.6em -5% -30% -5%); }
   /* The address breaks at the @ and the colours meet between its two lines. */
-  .email { --at: calc(var(--above) + 1.1em); font-size: min(12.7cqi, 7rem); line-height: 1.1; }
+  .email { --at: calc(var(--above) + 1.1em); font-size: min(15.4cqi, 8.5rem); line-height: 1.1; }
   .email .cut span span { display: block; }
   .email .cut > .on-field { clip-path: inset(0 -5% 1.1em -5%); }
   .email .cut > .on-page { clip-path: inset(1.1em -5% -20% -5%); }
 }
 @media (min-width: 900px) {
   .title { padding-block: clamp(72px, 8cqi, 128px) clamp(24px, 2.6cqi, 48px); font-size: min(7.6cqi, 146px); }
-  .email { font-size: min(7.42cqi, 142px); }
+  .email { font-size: min(8.28cqi, 159px); }
 }
 .email a { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 .email a:hover { text-decoration-line: underline; }

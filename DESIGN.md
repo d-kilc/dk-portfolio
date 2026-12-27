@@ -33,11 +33,11 @@ typography:
     fontWeight: 800
   email:
     fontFamily: "Mona Sans, system-ui, sans-serif"
-    fontSize: "min(7.42cqi, 142px)"
+    fontSize: "min(8.28cqi, 159px)"
     fontWeight: 800
   email-phone:
     fontFamily: "Mona Sans, system-ui, sans-serif"
-    fontSize: "min(12.7cqi, 7rem)"
+    fontSize: "min(15.4cqi, 8.5rem)"
     fontWeight: 800
   project-title:
     fontFamily: "Mona Sans, system-ui, sans-serif"
