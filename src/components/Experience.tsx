@@ -1,7 +1,8 @@
 import { pastCertifications, roles, school, type Credential } from '../content'
+import Cut from './Cut'
 
-const CredentialList = ({ title, items }: { title: string; items: Credential[] }) => (
-  <div>
+const CredentialList = ({ title, items, side }: { title: string; items: Credential[]; side: 'on-page' | 'on-field' }) => (
+  <div class={side}>
     <h3>{title}</h3>
     <ul class="credentials">
       {items.map(c => (
@@ -9,7 +10,7 @@ const CredentialList = ({ title, items }: { title: string; items: Credential[] }
           <span class="when">{c.when}</span>
           <div>
             <p class="what">{c.what}</p>
-            <p class="where">{c.where}</p>
+            <p class="soft">{c.where}</p>
           </div>
         </li>
       ))}
@@ -18,33 +19,28 @@ const CredentialList = ({ title, items }: { title: string; items: Credential[] }
 )
 
 const Experience = () => (
-  <section id="experience" class="plain" aria-labelledby="experience-title">
-    <div class="wrap">
-      <h2 id="experience-title">Experience</h2>
-      <ol class="roles">
-        {roles.map(r => (
-          <li key={r.dates} class={r.current ? 'role current' : 'role'}>
-            <div class="role-head">
-              <h3>{r.company}</h3>
-              <p>{r.title}</p>
-              <p>{r.dates}</p>
-            </div>
-            <div class="role-work">
-              <h4>The work</h4>
-              {r.work.map(w => <p key={w}>{w}</p>)}
-              <p class="tools">{r.tools}</p>
-            </div>
-            <div class="role-people">
-              <h4>The people</h4>
-              <p>{r.people}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div class="credential-columns">
-        <CredentialList title="School" items={school} />
-        <CredentialList title="Past certifications" items={pastCertifications} />
-      </div>
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title" class="title cut"><Cut>Experience</Cut></h2>
+    <ol>
+      {roles.map(r => (
+        <li key={r.dates} class="row ruled">
+          <div class="on-page role-work">
+            <h3>{r.company}</h3>
+            <p class="role-title">{r.title}</p>
+            <p class="soft">{r.dates}</p>
+            {r.work.map(w => <p key={w} class="role-text">{w}</p>)}
+            <p class="tools role-text">{r.tools}</p>
+          </div>
+          <div class="on-field role-people">
+            <h4>With people</h4>
+            <p>{r.people}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="row ruled">
+      <CredentialList title="School" items={school} side="on-page" />
+      <CredentialList title="Past certifications" items={pastCertifications} side="on-field" />
     </div>
   </section>
 )

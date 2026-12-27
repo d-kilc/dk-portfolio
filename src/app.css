@@ -144,6 +144,82 @@
   @keyframes arrive { from { --seam: 100%; --drop: 100svh; } }
 }
 
+/* ---------- Section titles ----------
+   They sit on the seam too. On phones that is where one colour ends and the
+   next begins, so the change runs through the middle of the letters. */
+.title { font-size: clamp(3rem, 15.2cqi, 7.5rem); }
+.title a { text-decoration-line: none; }
+@media (max-width: 899px) {
+  .title {
+    --above: 28px;
+    --at: calc(var(--above) + 0.6em);
+    padding: var(--above) var(--edge) 0;
+    background: linear-gradient(var(--field) var(--at), var(--page) var(--at));
+  }
+  .title.cut > .on-field, .title .cut > .on-field { clip-path: inset(-20% -5% 0.4em -5%); }
+  .title.cut > .on-page, .title .cut > .on-page { clip-path: inset(0.6em -5% -30% -5%); }
+  /* The address breaks at the @ and the colours meet between its two lines. */
+  .email { --at: calc(var(--above) + 1.1em); font-size: min(12.7cqi, 7rem); line-height: 1.1; }
+  .email .cut span span { display: block; }
+  .email .cut > .on-field { clip-path: inset(0 -5% 1.1em -5%); }
+  .email .cut > .on-page { clip-path: inset(1.1em -5% -20% -5%); }
+}
+@media (min-width: 900px) {
+  .title { padding-block: clamp(72px, 8cqi, 128px) clamp(24px, 2.6cqi, 48px); font-size: min(7.6cqi, 146px); }
+  .email { font-size: min(7.42cqi, 142px); }
+}
+.email a { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+.email a:hover { text-decoration-line: underline; }
+
+/* ---------- Rows: one side each ---------- */
+.row > * { padding: 36px var(--edge) 40px; }
+.soft { color: var(--soft); }
+.tools { font-weight: 600; }
+.lead { font-size: 1.25rem; line-height: 1.4; }
+@media (max-width: 899px) {
+  .row > * { background: var(--bg); }
+}
+@media (min-width: 900px) {
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .row > * { padding: clamp(40px, 4.4cqi, 72px) var(--gutter); }
+  .row > .on-page { padding-left: var(--edge); }
+  .row > .on-field { padding-right: var(--edge); }
+  .ruled > * { border-top: 1px solid var(--rule); }
+  .row p { max-width: 36rem; }
+  .lead { font-size: 1.375rem; }
+}
+
+/* ---------- Projects ---------- */
+.project-shot img { width: 100%; height: auto; outline: 1px solid var(--rule); }
+.project-text { display: grid; align-content: center; gap: 14px; }
+.project-text h3 { font-size: clamp(2.5rem, 4cqi, 4.25rem); }
+@media (max-width: 899px) { .project-shot { padding-block: 24px 32px; } }
+
+/* ---------- Experience ---------- */
+.role-work h3 { font-size: clamp(2rem, 2.8cqi, 2.75rem); }
+.role-title { margin-top: 10px; font-weight: 600; }
+.role-text { margin-top: 16px; }
+.role-people p { margin-top: 10px; }
+.credentials { margin-top: 20px; }
+.credentials li { display: grid; grid-template-columns: 4rem 1fr; padding-block: 14px; border-top: 1px solid var(--rule); }
+.when { font-weight: 700; }
+.what { font-weight: 600; line-height: 1.35; }
+.row h3 { font-size: clamp(1.75rem, 2.4cqi, 2.375rem); }
+@media (min-width: 900px) {
+  /* The people side has fewer words, so it speaks up. */
+  .role-people h4, .role-people p { font-size: clamp(1.25rem, 1.8cqi, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; }
+  .role-people p { margin-top: 4px; }
+}
+
+/* ---------- About ---------- */
+.about p { font-size: clamp(1.1875rem, 1.6cqi, 1.5rem); line-height: 1.5; }
+
+/* ---------- Contact ---------- */
+.contact .soft { margin-top: 28px; }
+.contact ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--gutter); align-content: start; justify-items: start; }
+.contact li a { display: flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1.25rem; }
+.contact li a:hover, .about a:hover { text-decoration-thickness: 4px; }
+
 /* The theme toggle swaps the halves with the same sweep. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: swap 0.7s var(--ease); }

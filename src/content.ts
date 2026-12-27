@@ -167,15 +167,3 @@ export const pastCertifications: Credential[] = [
   { when: '2023', what: 'AWS Certified Developer, Associate', where: 'April 2023 to April 2026' },
   { when: '2019', what: 'AWS Certified Cloud Practitioner', where: 'October 2019 to October 2022' },
 ]
-
-export type Word = { answer: string; clue: string; x: number; y: number; across: boolean }
-
-/** The About puzzle. Positions are zero-based squares on a 7 by 7 grid. */
-export const puzzle: Word[] = [
-  { answer: 'ICE', x: 2, y: 0, across: true, clue: 'What my Arctic map predicted would melt' },
-  { answer: 'INDIANA', x: 0, y: 2, across: true, clue: 'State where I earned two degrees' },
-  { answer: 'BOOKS', x: 2, y: 6, across: true, clue: 'What my Goodreads account keeps track of' },
-  { answer: 'CHICAGO', x: 3, y: 0, across: false, clue: 'City of the office where I hosted fireside chats' },
-  { answer: 'REACT', x: 6, y: 0, across: false, clue: 'JavaScript library I use at Deloitte' },
-  { answer: 'FILMS', x: 0, y: 1, across: false, clue: 'What I log on Letterboxd' },
-]
