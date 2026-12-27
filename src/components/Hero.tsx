@@ -54,7 +54,7 @@ const Hero = () => (
       class="portrait"
       src={large}
       srcset={`${small} 480w, ${large} 900w`}
-      sizes="(min-width: 900px) 364px, 100vw"
+      sizes="(min-width: 700px) 364px, 100vw"
       width="900"
       height="900"
       alt="Daniel Kilcullen, smiling, in a blue checked shirt"

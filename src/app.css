@@ -144,13 +144,15 @@
   .name:has(.across:hover) .across { background: var(--word); }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 700px) {
   .hero {
     grid-template-columns: minmax(0, 756fr) minmax(0, 364fr);
-    gap: clamp(32px, 5vw, 64px);
+    gap: clamp(24px, 5vw, 64px);
     padding-block: 32px 72px;
   }
   .portrait { height: 100%; aspect-ratio: auto; }
+}
+@media (min-width: 900px) {
   .button { min-height: 52px; padding: 0 24px; font-size: 1.125rem; }
 }
 
@@ -163,4 +165,85 @@
     1%, 45% { background: var(--blue); color: var(--on-blue); }
   }
   @keyframes write { from { opacity: 0; transform: scale(1.35); } }
+}
+
+/* ---------- Sections ---------- */
+.field, .plain, .tint { padding-block: clamp(56px, 9vw, 104px); }
+.field {
+  background: var(--field);
+  color: var(--on-field);
+}
+.field > .wrap > h2 { color: var(--on-field); }
+.field :focus-visible { outline-color: var(--on-field); }
+.tint { background: var(--tint); }
+h2 { margin-bottom: clamp(24px, 4vw, 40px); }
+.tools { font-weight: 600; }
+
+/* ---------- Projects: white squares with the blue showing between them ---------- */
+.projects { display: grid; gap: 3px; }
+.project { display: grid; gap: 3px; }
+.project > * { background: var(--field-cell); color: var(--field-ink); }
+.project-shot { padding: 10px; }
+.project-shot img { width: 100%; height: auto; }
+.project-text {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 24px 20px 28px;
+}
+.project-text h3 { font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem); }
+.project-text .lead { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+.project-text .note { color: var(--field-muted); }
+
+@media (min-width: 900px) {
+  .project { grid-template-columns: 7fr 5fr; }
+  .project:nth-child(even) { grid-template-columns: 5fr 7fr; }
+  .project:nth-child(even) .project-shot { order: 1; }
+  .project-shot { padding: 14px; }
+  .project-shot img { height: 100%; object-fit: cover; object-position: 50% 0; }
+  .project-text { padding: 36px 36px 40px; align-content: center; }
+}
+
+/* ---------- Experience: outlined squares sharing lines ---------- */
+.roles { display: grid; gap: 24px; }
+.role > * {
+  padding: 20px;
+  outline: var(--rule) solid var(--line);
+  outline-offset: calc(var(--rule) / -2);
+}
+.role-head p { margin-top: 6px; }
+.role-head h3 + p { font-weight: 600; margin-top: 10px; }
+.role.current .role-head { background: var(--blue); color: var(--on-blue); }
+.role h4 {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--link);
+}
+.role-work p + p { margin-top: 10px; }
+
+@media (min-width: 900px) {
+  .roles { gap: 0; }
+  .role { display: grid; grid-template-columns: 4fr 5fr 4fr; }
+  .role > * { padding: 28px; }
+}
+
+.credential-columns {
+  display: grid;
+  gap: 48px;
+  margin-top: clamp(48px, 7vw, 80px);
+}
+.credentials { margin-top: 16px; }
+.credentials li {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  padding-block: 14px;
+  border-top: 1px solid var(--hairline);
+}
+.when { font-weight: 700; font-variant-numeric: tabular-nums; }
+.what { font-weight: 600; line-height: 1.35; }
+.where { color: var(--muted); }
+
+@media (min-width: 900px) {
+  .credential-columns { grid-template-columns: 1fr 1fr; gap: 64px; }
 }

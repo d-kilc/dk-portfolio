@@ -94,7 +94,7 @@ export const roles: Role[] = [
       'I was also lead front-end developer on an intelligence-gathering tool for a government client.',
     ],
     people:
-      'I presented the ice map at an industry conference attended by more than 4,000 geospatial professionals.',
+      'I represented the ice map at a major industry conference, attended by more than 4,000 geospatial professionals.',
     tools: 'React, Next.js, Vue, Node.js, AWS',
   },
   {
