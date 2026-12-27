@@ -2,7 +2,7 @@
    and the seam runs down the middle of the whole page. */
 .split { container-type: inline-size; }
 @media (min-width: 900px) {
-  .split, .bar { background: linear-gradient(90deg, var(--page) var(--seam), var(--field) var(--seam)); }
+  .split, .bar, .hero { background: linear-gradient(90deg, var(--page) var(--seam), var(--field) var(--seam)); }
 }
 
 /* ---------- Text that crosses the seam ----------
@@ -73,9 +73,9 @@
   color: var(--bg);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
 }
-.button:hover { background: var(--bg); color: var(--fg); }
+/* The fade is only on hover, so buttons don't lag behind a theme change. */
+.button:hover { background: var(--bg); color: var(--fg); transition: background-color 0.2s, color 0.2s; }
 
 /* ---------- Hero ---------- */
 .hero h2 { font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
@@ -89,6 +89,8 @@
     --stand: 0.905;
     display: grid;
     isolation: isolate;
+    /* Overlaps the next section, which starts in the same colour, to hide a hairline. */
+    margin-bottom: -1px;
     grid-template-rows: auto calc(var(--size) * var(--stand)) calc(var(--size) * (2 - var(--stand))) auto;
   }
   .hero::before {

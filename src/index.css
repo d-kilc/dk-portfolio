@@ -29,6 +29,10 @@
   --field-soft: #b6b6ba;
   --field-rule: #3b3b40;
 
+  /* Also set here for browsers without @property, which skip the sweep. */
+  --seam: 50%;
+  --drop: 0px;
+
   --gutter: clamp(16px, 5.13cqi, 40px);
   --edge: var(--gutter);
   --bar: 64px;
