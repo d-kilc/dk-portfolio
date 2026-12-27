@@ -175,6 +175,7 @@
 
 /* ---------- Rows: one side each ---------- */
 .row > * { padding: 36px var(--edge) 40px; }
+.row h3 { font-size: clamp(1.75rem, 2.4cqi, 2.375rem); }
 .soft { color: var(--soft); }
 .tools { font-weight: 600; }
 .lead { font-size: 1.25rem; line-height: 1.4; }
@@ -198,7 +199,6 @@
 @media (max-width: 899px) { .project-shot { padding-block: 24px 32px; } }
 
 /* ---------- Experience ---------- */
-.role-work h3 { font-size: clamp(2rem, 2.8cqi, 2.75rem); }
 .role-title { margin-top: 10px; font-weight: 600; }
 .role-text { margin-top: 16px; }
 .role-people p { margin-top: 10px; }
@@ -206,7 +206,6 @@
 .credentials li { display: grid; grid-template-columns: 4rem 1fr; padding-block: 14px; border-top: 1px solid var(--rule); }
 .when { font-weight: 700; }
 .what { font-weight: 600; line-height: 1.35; }
-.row h3 { font-size: clamp(1.75rem, 2.4cqi, 2.375rem); }
 @media (min-width: 900px) {
   /* The people side has fewer words, so it speaks up. */
   .role-people h4, .role-people p { font-size: clamp(1.25rem, 1.8cqi, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; }

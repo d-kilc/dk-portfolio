@@ -1,52 +1,60 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T12:50:00Z",
+  "generatedAt": "2026-12-27T19:30:00Z",
   "title": "Design System: Daniel Kilcullen portfolio",
   "extensions": {
     "colorMeta": {
-      "crossword-blue": {
-        "role": "primary",
-        "displayName": "Crossword Blue",
-        "canonical": "#2b3fd6",
+      "black": {
+        "role": "neutral",
+        "displayName": "Black",
+        "canonical": "#141416",
         "tonalRamp": [
-          "#0d1452",
-          "#182485",
-          "#2436bd",
-          "#2b3fd6",
-          "#5a6bea",
-          "#8d99f2",
-          "#bcc5fa",
-          "#e9ecff"
+          "#141416",
+          "#3b3b40",
+          "#56565b",
+          "#7b7b80",
+          "#9a9a9f",
+          "#b6b6ba",
+          "#d8d8db",
+          "#ffffff"
         ]
       },
-      "ink": {
+      "white": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#11143a",
+        "displayName": "White",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#0b0e2a",
-          "#11143a",
-          "#2a2e5c",
-          "#4a4f7a",
-          "#767aa3",
-          "#a9afdc",
-          "#c9cee9",
-          "#eceeff"
+          "#141416",
+          "#3b3b40",
+          "#56565b",
+          "#7b7b80",
+          "#b6b6ba",
+          "#d8d8db",
+          "#f4f4f2",
+          "#ffffff"
         ]
       }
     },
     "typographyMeta": {
+      "name": {
+        "displayName": "Name",
+        "purpose": "The full name, once, across the seam."
+      },
       "section-title": {
         "displayName": "Section title",
-        "purpose": "One per section."
+        "purpose": "One per section, across the seam."
       },
-      "item-title": {
-        "displayName": "Item title",
-        "purpose": "Projects, companies and groups."
+      "project-title": {
+        "displayName": "Project title",
+        "purpose": "Project names."
       },
-      "lead": {
-        "displayName": "Lead",
-        "purpose": "Project summaries."
+      "company": {
+        "displayName": "Company",
+        "purpose": "Companies and credential groups."
+      },
+      "people": {
+        "displayName": "People",
+        "purpose": "Work with people in Experience."
       },
       "body": {
         "displayName": "Body",
@@ -56,91 +64,88 @@
     "shadows": [],
     "motion": [
       {
-        "name": "name-fill",
-        "value": "0.5s per square, 0.075s apart",
-        "purpose": "The name fills in on load. Off with reduced motion."
+        "name": "arrive",
+        "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The black side sweeps in on load. Off with reduced motion."
+      },
+      {
+        "name": "swap",
+        "value": "0.7s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The new theme sweeps in from the right."
       },
       {
         "name": "hover",
         "value": "0.2s",
-        "purpose": "Button, link and clue hover colours."
+        "purpose": "Button and link hover."
       }
     ],
     "breakpoints": [
       {
-        "name": "wide-gutters",
-        "value": "700px"
-      },
-      {
-        "name": "columns",
+        "name": "side-by-side",
         "value": "900px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Button on white",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The main action, once per view.",
-      "html": "<button class=\"ds-btn\">Get in touch</button>",
-      "css": ".ds-btn{font:600 16px 'Familjen Grotesk',system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid;cursor:pointer;background:var(--blue,#2b3fd6);border-color:var(--blue,#2b3fd6);color:#fff;transition:background-color .2s}.ds-btn:hover,.ds-btn:active{background:var(--ink,#11143a);border-color:var(--ink,#11143a);color:var(--paper,#fff)}.ds-btn:focus-visible{outline:3px solid var(--link,#2b3fd6);outline-offset:3px}"
+      "refersTo": "button-on-white",
+      "description": "Actions on the white side.",
+      "html": "<button class=\"ds-button-on-white\">Get in touch</button>",
+      "css": ".ds-button-on-white{font:600 17px 'Mona Sans',system-ui,sans-serif;min-height:48px;padding:0 22px;border:2px solid #141416;background:#141416;color:#ffffff;cursor:pointer}.ds-button-on-white:hover{background:#ffffff;color:#141416;transition:background-color .2s,color .2s}.ds-button-on-white:focus-visible{outline:3px solid #141416;outline-offset:4px}"
     },
     {
-      "name": "Quiet Button",
+      "name": "Button on black",
       "kind": "button",
-      "refersTo": "button-quiet",
-      "description": "The second action beside a primary button.",
-      "html": "<button class=\"ds-quiet\">Projects</button>",
-      "css": ".ds-quiet{font:600 16px 'Familjen Grotesk',system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid;cursor:pointer;background:transparent;border-color:var(--line,#11143a);color:var(--ink,#11143a);transition:background-color .2s}.ds-quiet:hover,.ds-quiet:active{background:var(--word,#d3daff)}.ds-quiet:focus-visible{outline:3px solid var(--link,#2b3fd6);outline-offset:3px}"
+      "refersTo": "button-on-black",
+      "description": "Actions on the black side.",
+      "html": "<button class=\"ds-button-on-black\">Get in touch</button>",
+      "css": ".ds-button-on-black{font:600 17px 'Mona Sans',system-ui,sans-serif;min-height:48px;padding:0 22px;border:2px solid #ffffff;background:#ffffff;color:#141416;cursor:pointer}.ds-button-on-black:hover{background:#141416;color:#ffffff;transition:background-color .2s,color .2s}.ds-button-on-black:focus-visible{outline:3px solid #ffffff;outline-offset:4px}"
     },
     {
-      "name": "Squares",
+      "name": "Seam text",
       "kind": "custom",
-      "refersTo": "square",
-      "description": "Letters in touching squares that share one line. The active square is solid blue.",
-      "html": "<div class=\"ds-row\"><span>N</span><span class=\"ds-on\">I</span><span>L</span></div>",
-      "css": ".ds-row{display:flex}.ds-row span{display:grid;place-items:center;width:64px;height:64px;font:700 38px/1 'Familjen Grotesk',system-ui,sans-serif;background:var(--paper,#fff);color:var(--ink,#11143a);outline:2px solid var(--line,#11143a);outline-offset:-1px}.ds-row .ds-on{background:var(--blue,#2b3fd6);color:#fff}"
-    },
-    {
-      "name": "Clue",
-      "kind": "nav",
-      "refersTo": "square-active",
-      "description": "Selects a word in the playable crossword.",
-      "html": "<button class=\"ds-clue\"><b>1</b> What my Arctic map predicted would melt (3)</button>",
-      "css": ".ds-clue{display:flex;gap:16px;align-items:center;min-height:44px;padding:8px;border:0;background:var(--word,#d3daff);color:var(--ink,#11143a);font:400 17px/1.3 'Familjen Grotesk',system-ui,sans-serif;text-align:left;cursor:pointer}.ds-clue:focus-visible{outline:3px solid var(--link,#2b3fd6);outline-offset:3px}"
+      "refersTo": "section-title",
+      "description": "Text drawn in both colours, each clipped to its half.",
+      "html": "<div class=\"ds-seam\"><span>Projects</span><span aria-hidden=\"true\">Projects</span></div>",
+      "css": ".ds-seam{display:grid;text-align:center;padding:32px 0;font:800 72px/1 'Mona Sans',system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(90deg,#fff 50%,#141416 50%)}.ds-seam span{grid-area:1/1;color:#141416;clip-path:inset(-20% 50% -20% 0)}.ds-seam span+span{color:#fff;clip-path:inset(-20% 0 -20% 50%)}"
     }
   ],
   "narrative": {
-    "northStar": "Two Words Crossing",
-    "overview": "Daniel's first and last names share a letter, so the page opens with them as a two-word crossword and introduces him with its clue. Everything after that is plain: clear headings, short factual copy, and content held in squares that touch.\n\nThe puzzle appears at full strength in three places only: the name, the playable crossword in About, and HELLO in Contact. Between them the squares are just boxes for content.",
+    "northStar": "The Seam",
+    "overview": "The page is half white and half black, and Daniel's name runs across both, changing colour where they meet. The white side holds the technical work. The black side holds the work with people. The layout shows both, so the copy doesn't have to say it.",
     "keyCharacteristics": [
-      "White pages alternating with full-width blue sections",
-      "Square corners and shared lines, no shadows",
-      "One typeface in four weights",
-      "Phone layout first, with KILCULLEN's nine squares spanning the screen"
+      "One seam: down the middle on wide screens, across the page on phones",
+      "Big type that crosses the seam; everything else stays on its own side",
+      "Black and white only, so the photo and the project screenshots bring all the colour",
+      "Square corners, thin rules, no shadows",
+      "One typeface"
     ],
     "rules": [
       {
-        "name": "The Active Square Rule",
-        "body": "Solid blue on a white section means \"this one\": the crossing letter, the focused square, the current job, the main action. Nothing else on white is filled blue.",
+        "name": "The Real Colour Rule",
+        "body": "Colour comes only from the photo and the screenshots. The interface never adds any.",
         "section": "colors"
       }
     ],
     "dos": [
       "Do start from the phone layout and check it at 320px.",
+      "Do put technical work on the white side and work with people on the black side.",
       "Do write matter-of-fact copy in short sentences, using only facts Daniel has confirmed.",
       "Do check both themes, and keep text contrast at 4.5:1 or better."
     ],
     "donts": [
-      "Don't add more crossword words to the hero; Daniel found the fuller grid too busy.",
+      "Don't let body text cross the seam.",
+      "Don't add an accent colour. Daniel compared six palettes, had already turned down blue, and chose black and white.",
+      "Don't bring back the crossword theme; Daniel found it random.",
       "Don't use slogans or three-part lists of accomplishments in the introduction.",
-      "Don't add rounded corners, shadows or a second accent colour."
+      "Don't add rounded corners or shadows."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "d05a862f54a8585e0501f2bd9fa396abbb249184015def7353cba9f54447e4ca"
+    "digest": "a0e7582716e91a1a095306b6789f86539e2a11e56ee645009c5d893efacabd91"
   }
 }
