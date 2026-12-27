@@ -1,6 +1,9 @@
-import { projects } from '../content'
+import { projects, type Copy } from '../content'
 import Badges from './Badges'
 import Cut from './Cut'
+
+const withLinks = (copy: Copy) =>
+  typeof copy === 'string' ? copy : copy.map(c => (typeof c === 'string' ? c : <a key={c.href} href={c.href}>{c.text}</a>))
 
 const Projects = () => (
   <section id="projects" aria-labelledby="projects-title">
@@ -24,10 +27,13 @@ const Projects = () => (
         <div class="on-field project-text">
           <h3 class="big">{p.name}</h3>
           <p class="lead">{p.summary}</p>
-          <p>{p.detail}</p>
-          <p class="soft">{p.note}</p>
+          <p>{withLinks(p.detail)}</p>
+          <p class="soft">{withLinks(p.note)}</p>
           <Badges items={p.tools} />
-          <p><a class="code-link" href={p.repo} aria-label={`${p.name} code on GitHub`}>Code on GitHub</a></p>
+          <p class="project-links">
+            {p.site && <a href={p.site} aria-label={`${p.name} live site`}>Live site</a>}
+            <a href={p.repo} aria-label={`${p.name} code on GitHub`}>Code on GitHub</a>
+          </p>
         </div>
       </article>
     ))}

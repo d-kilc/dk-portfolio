@@ -6,6 +6,9 @@ import jeopardyPhone from './assets/jeopardy-phone-800.webp'
 import jobAgent900 from './assets/job-agent-900.webp'
 import jobAgent1600 from './assets/job-agent-1600.webp'
 import jobAgentPhone from './assets/job-agent-phone-800.webp'
+import stadiums900 from './assets/stadium-explorer-900.webp'
+import stadiums1600 from './assets/stadium-explorer-1600.webp'
+import stadiumsPhone from './assets/stadium-explorer-phone-800.webp'
 
 export const email = 'dkilcullen25@gmail.com'
 
@@ -32,12 +35,17 @@ export const intro = {
   },
 }
 
+/** Plain text, or text with links in it. */
+export type Copy = string | (string | { text: string; href: string })[]
+
 export type Project = {
   name: string
   summary: string
-  detail: string
+  detail: Copy
   tools: string[]
-  note: string
+  note: Copy
+  /** Only for projects anyone can open. */
+  site?: string
   repo: string
   image: {
     /** The app's own phone layout, shown on narrow screens. */
@@ -51,6 +59,34 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    name: 'Stadium Explorer',
+    summary:
+      'A map of where teams in seven pro leagues play now, where they used to play, and the routes they took between cities.',
+    detail: [
+      'I started it years ago, typing stadium records by hand, and gave up after 30 ballparks. Now a script builds the data: 393 stadiums, and 47 teams that changed cities. Former homes show the name a team used then, so ',
+      { text: 'Ebbets Field', href: 'https://d-kilc.github.io/stadium-explorer/#ebbets-field' },
+      ' says Brooklyn Dodgers.',
+    ],
+    tools: ['React', 'TypeScript', 'Vite', 'MapLibre GL'],
+    note: [
+      'The arena photo is by ',
+      { text: 'Quintin Soloviev', href: 'https://commons.wikimedia.org/wiki/File:Golden_1_Center_aerial_view.jpg' },
+      ', ',
+      { text: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0' },
+      '. Map data is from OpenStreetMap.',
+    ],
+    site: 'https://d-kilc.github.io/stadium-explorer/',
+    repo: 'https://github.com/d-kilc/stadium-explorer',
+    image: {
+      phone: { src: stadiumsPhone, width: 800, height: 1360 },
+      small: stadiums900,
+      large: stadiums1600,
+      width: 1600,
+      height: 900,
+      alt: 'A map of the United States with the Sacramento Kings’ route drawn from Rochester to Cincinnati, Kansas City and Sacramento.',
+    },
+  },
   {
     name: 'Jeopardy!',
     summary:
