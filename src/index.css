@@ -1,99 +1,97 @@
 @font-face {
-  font-family: 'Familjen Grotesk';
-  font-weight: 400 700;
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
   font-display: swap;
-  src: url('./assets/fonts/familjen-grotesk-latin-ext.woff2') format('woff2');
+  src: url('./assets/fonts/mona-sans-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Familjen Grotesk';
-  font-weight: 400 700;
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
   font-display: swap;
-  src: url('./assets/fonts/familjen-grotesk-latin.woff2') format('woff2');
+  src: url('./assets/fonts/mona-sans-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Where the page changes colour: across on wide screens, down on phones. */
+@property --seam { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --drop { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
 :root {
   color-scheme: light;
-  --paper: #ffffff;
-  --ink: #11143a;
-  --muted: #4a4f7a;
-  --line: #11143a;
-  --hairline: #c9cee9;
-  --blue: #2b3fd6;       /* the active square, buttons */
-  --on-blue: #ffffff;
-  --link: #2b3fd6;
-  --word: #d3daff;       /* the active or solved word */
-  --tint: #e9ecff;       /* the quiet blue section */
-  --field: #2b3fd6;      /* full-width blue sections */
-  --on-field: #ffffff;
-  --field-cell: #ffffff; /* squares sitting on a blue section */
-  --field-ink: #11143a;
-  --field-muted: #4a4f7a;
+  /* The two halves. Dark mode swaps them. */
+  --page: #ffffff;
+  --page-ink: #141416;
+  --page-soft: #56565b;
+  --page-rule: #d8d8db;
+  --field: #141416;
+  --field-ink: #ffffff;
+  --field-soft: #b6b6ba;
+  --field-rule: #3b3b40;
 
-  --gutter: 20px;
-  --rule: 2px;
+  --gutter: clamp(16px, 5.13cqi, 40px);
+  --edge: var(--gutter);
+  --bar: 64px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --paper: #0b0e2a;
-  --ink: #eceeff;
-  --muted: #a9afdc;
-  --line: #7683ee;
-  --hairline: #2a3068;
-  --blue: #3f54ea;
-  --link: #a9b5ff;
-  --word: #2a348a;
-  --tint: #141943;
-  --field: #2436bd;
-  --field-cell: #0b0e2a;
-  --field-ink: #eceeff;
-  --field-muted: #a9afdc;
+  --page: #141416;
+  --page-ink: #f4f4f2;
+  --page-soft: #b6b6ba;
+  --page-rule: #3b3b40;
+  --field: #f4f4f2;
+  --field-ink: #141416;
+  --field-soft: #56565b;
+  --field-rule: #d0d0d2;
 }
 
-@media (min-width: 700px) {
-  :root { --gutter: 40px; }
+@media (min-width: 900px) {
+  :root {
+    --gutter: clamp(30px, 3.333cqi, 64px);
+    /* Past 1920px the content stops growing and stays centred on the seam. */
+    --edge: max(var(--gutter), (100cqi - 1920px) / 2 + 64px);
+    --bar: 72px;
+  }
 }
+
+/* Everything sits on one half or the other and takes its colours from it. */
+.on-page { --bg: var(--page); --fg: var(--page-ink); --soft: var(--page-soft); --rule: var(--page-rule); color: var(--fg); }
+.on-field { --bg: var(--field); --fg: var(--field-ink); --soft: var(--field-soft); --rule: var(--field-rule); color: var(--fg); }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-padding-top: 64px;
-  background: var(--paper);
-  scrollbar-color: var(--blue) var(--paper);
+  scroll-padding-top: var(--bar);
+  background: var(--page);
+  scrollbar-color: var(--page-ink) var(--page);
   -webkit-text-size-adjust: 100%;
 }
+@media (min-width: 900px) { html { scroll-padding-top: 40px; } }
 
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1.0625rem/1.55 'Familjen Grotesk', system-ui, sans-serif;
+  background: var(--page);
+  color: var(--page-ink);
+  font: 400 1.0625rem/1.5 'Mona Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem); }
-h3 { font-size: 1.75rem; }
+h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+h3 { font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+h4 { font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.015em; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; }
-button, input { font: inherit; color: inherit; border-radius: 0; }
-button { cursor: pointer; }
+button { font: inherit; color: inherit; border-radius: 0; cursor: pointer; }
 
-a {
-  color: var(--link);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-}
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
-::selection { background: var(--blue); color: var(--on-blue); }
-
-:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+::selection { background: var(--fg, var(--page-ink)); color: var(--bg, var(--page)); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 .visually-hidden {
   position: absolute;

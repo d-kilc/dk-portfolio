@@ -16,8 +16,21 @@ export const links = {
   letterboxd: 'https://letterboxd.com/dkilc/',
 }
 
-/** The hero introduction, written as the clue to the name crossword. */
-export const nameClue = 'Full-stack software engineer and consultant at Deloitte'
+/** The hero. Wide screens show the two sides; phones show the short version. */
+export const intro = {
+  engineer: {
+    title: 'Full-stack software engineer',
+    text: 'I build with React, TypeScript, Python and AWS. Right now that’s a due-diligence platform for a government client.',
+  },
+  consultant: {
+    title: 'Consultant at Deloitte',
+    text: 'I demo our products to prospective clients and coordinate sprint planning. Before this I led training for county officials.',
+  },
+  short: {
+    title: 'Full-stack software engineer and consultant at Deloitte',
+    text: 'Right now I’m leading a due-diligence platform for a government client.',
+  },
+}
 
 export type Project = {
   name: string

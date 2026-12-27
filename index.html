@@ -10,7 +10,7 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/familjen-grotesk-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/mona-sans-latin.woff2" crossorigin />
     <script>
       // Set the theme before first paint so dark mode never flashes white.
       (function () {
@@ -18,7 +18,7 @@
         try { saved = localStorage.getItem('theme') } catch (e) {}
         var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#0b0e2a' : '#ffffff'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#141416' : '#ffffff'
       })()
     </script>
   </head>

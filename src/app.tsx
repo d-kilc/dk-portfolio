@@ -7,7 +7,7 @@ import Contact from './components/Contact'
 import './app.css'
 
 const App = () => (
-  <>
+  <div class="split">
     <Header />
     <main>
       <Hero />
@@ -16,7 +16,7 @@ const App = () => (
       <About />
       <Contact />
     </main>
-  </>
+  </div>
 )
 
 export default App
