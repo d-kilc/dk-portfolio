@@ -24,11 +24,13 @@
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: var(--bar);
   padding-inline: var(--edge);
 }
+.bar nav { flex: 1; }
 .nav { display: flex; gap: clamp(11px, 3.9cqi, 32px); }
+/* Contact sits at the far end, on the black half when there are two. */
+.nav li:last-child { margin-left: auto; }
 .nav a {
   display: flex;
   align-items: center;
@@ -40,26 +42,10 @@
   transition: text-decoration-color 0.2s;
 }
 .nav a:hover { text-decoration-color: currentColor; }
-.theme-toggle {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin-right: -9px;
-  padding: 0;
-  background: none;
-  border: 0;
-}
-.theme-toggle svg { transition: rotate 0.5s var(--ease); }
-.theme-toggle:hover svg { rotate: 180deg; }
 @media (max-width: 899px) {
   .bar { background: var(--page); }
-  .theme-toggle { color: var(--page-ink); }
-}
-@media (min-width: 900px) {
-  /* The icon is a small copy of the page, so its light half follows the page. */
-  .theme-toggle svg { scale: -1 1; }
+  /* The whole bar is white here, Contact included. */
+  .nav .on-field { --bg: var(--page); --fg: var(--page-ink); }
 }
 
 /* ---------- Buttons ---------- */
@@ -73,9 +59,9 @@
   color: var(--bg);
   font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
 }
-/* The fade is only on hover, so buttons don't lag behind a theme change. */
-.button:hover { background: var(--bg); color: var(--fg); transition: background-color 0.2s, color 0.2s; }
+.button:hover { background: var(--bg); color: var(--fg); }
 
 /* ---------- Hero ---------- */
 .hero h2 { font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
@@ -130,12 +116,13 @@
     min-height: calc(min(100svh, 1040px) - var(--bar));
   }
   .name { padding-top: 12px; font-size: min(13.25cqi, 254px); }
-  .hero-foot { align-self: end; display: grid; grid-template-columns: 1fr var(--photo) 1fr; }
+  .hero-foot { align-self: end; display: grid; grid-template: auto auto 1fr / 1fr var(--photo) 1fr; }
   .hero-intro { display: none; }
-  .photo { align-self: end; width: 100%; height: auto; aspect-ratio: 19 / 25; }
-  .hero-side { margin-top: calc(var(--photo) * 0.42); padding: 0 var(--gutter) 40px; }
-  .hero-side.on-page { grid-area: 1 / 1; padding-left: var(--edge); }
-  .hero-side.on-field { padding-right: var(--edge); }
+  .photo { grid-area: 1 / 2 / -1; align-self: end; width: 100%; height: auto; aspect-ratio: 19 / 25; }
+  /* Both sides share three rows, so the buttons stay level however the text wraps. */
+  .hero-side { grid-area: 1 / 1 / -1; display: grid; grid-template-rows: subgrid; justify-items: start; align-items: start; margin-top: calc(var(--photo) * 0.42); padding: 0 var(--gutter) 40px; }
+  .hero-side.on-page { padding-left: var(--edge); }
+  .hero-side.on-field { grid-column: 3; padding-right: var(--edge); }
   .hero-side h2 { font-size: clamp(1.625rem, 2.36cqi, 2.5rem); }
   .hero-side p { max-width: 24em; font-size: clamp(1.0625rem, 1.2cqi, 1.25rem); }
 }
@@ -176,8 +163,11 @@
 /* ---------- Rows: one side each ---------- */
 .row > * { padding: 36px var(--edge) 40px; }
 .row h3 { font-size: clamp(1.75rem, 2.4cqi, 2.375rem); }
+.row .big { font-size: clamp(2.25rem, 4cqi, 4.25rem); }
 .soft { color: var(--soft); }
-.tools { font-weight: 600; }
+/* Flat grey, so they don't look like the buttons. */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badges li { padding: 5px 11px; background: var(--rule); font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
 .lead { font-size: 1.25rem; line-height: 1.4; }
 @media (max-width: 899px) {
   .row > * { background: var(--bg); }
@@ -195,23 +185,18 @@
 /* ---------- Projects ---------- */
 .project-shot img { width: 100%; height: auto; outline: 1px solid var(--rule); }
 .project-text { display: grid; align-content: center; gap: 14px; }
-.project-text h3 { font-size: clamp(2.5rem, 4cqi, 4.25rem); }
+.project-text .badges { margin-top: 6px; }
 .code-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 @media (max-width: 899px) { .project-shot { padding-block: 24px 32px; } }
 
 /* ---------- Experience ---------- */
 .role-title { margin-top: 10px; font-weight: 600; }
-.role-text { margin-top: 16px; }
-.role-people p { margin-top: 10px; }
+.role-text > * + * { margin-top: 16px; }
+.role-text .badges { margin-top: 24px; }
 .credentials { margin-top: 20px; }
 .credentials li { display: grid; grid-template-columns: 4rem 1fr; padding-block: 14px; border-top: 1px solid var(--rule); }
 .when { font-weight: 700; }
 .what { font-weight: 600; line-height: 1.35; }
-@media (min-width: 900px) {
-  /* The people side has fewer words, so it speaks up. */
-  .role-people h4, .role-people p { font-size: clamp(1.25rem, 1.8cqi, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; }
-  .role-people p { margin-top: 4px; }
-}
 
 /* ---------- About ---------- */
 .about p { font-size: clamp(1.1875rem, 1.6cqi, 1.5rem); line-height: 1.5; }
@@ -222,7 +207,3 @@
 .contact li a { display: flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1.25rem; }
 .contact li a:hover, .about a:hover, .code-link:hover { text-decoration-thickness: 4px; }
 
-/* The theme toggle swaps the halves with the same sweep. */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: swap 0.7s var(--ease); }
-@keyframes swap { from { clip-path: inset(0 0 0 100%); } }

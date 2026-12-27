@@ -1,4 +1,5 @@
 import { projects } from '../content'
+import Badges from './Badges'
 import Cut from './Cut'
 
 const Projects = () => (
@@ -21,11 +22,11 @@ const Projects = () => (
           </picture>
         </div>
         <div class="on-field project-text">
-          <h3>{p.name}</h3>
+          <h3 class="big">{p.name}</h3>
           <p class="lead">{p.summary}</p>
           <p>{p.detail}</p>
-          <p class="tools">{p.tools}</p>
           <p class="soft">{p.note}</p>
+          <Badges items={p.tools} />
           <p><a class="code-link" href={p.repo} aria-label={`${p.name} code on GitHub`}>Code on GitHub</a></p>
         </div>
       </article>

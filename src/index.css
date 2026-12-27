@@ -19,7 +19,7 @@
 
 :root {
   color-scheme: light;
-  /* The two halves. Dark mode swaps them. */
+  /* The two halves. */
   --page: #ffffff;
   --page-ink: #141416;
   --page-soft: #56565b;
@@ -37,18 +37,6 @@
   --edge: var(--gutter);
   --bar: 64px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme='dark'] {
-  color-scheme: dark;
-  --page: #141416;
-  --page-ink: #f4f4f2;
-  --page-soft: #b6b6ba;
-  --page-rule: #3b3b40;
-  --field: #f4f4f2;
-  --field-ink: #141416;
-  --field-soft: #56565b;
-  --field-rule: #d0d0d2;
 }
 
 @media (min-width: 900px) {
@@ -83,14 +71,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, p, ul, ol { margin: 0; }
+h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
 h3 { font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
-h4 { font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.015em; }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; }
-button { font: inherit; color: inherit; border-radius: 0; cursor: pointer; }
 
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 

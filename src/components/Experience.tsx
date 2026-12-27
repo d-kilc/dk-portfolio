@@ -1,4 +1,5 @@
 import { pastCertifications, roles, school, type Credential } from '../content'
+import Badges from './Badges'
 import Cut from './Cut'
 
 const CredentialList = ({ title, items, side }: { title: string; items: Credential[]; side: 'on-page' | 'on-field' }) => (
@@ -24,16 +25,14 @@ const Experience = () => (
     <ol>
       {roles.map(r => (
         <li key={r.dates} class="row ruled">
-          <div class="on-page role-work">
-            <h3>{r.company}</h3>
+          <div class="on-page">
+            <h3 class="big">{r.company}</h3>
             <p class="role-title">{r.title}</p>
             <p class="soft">{r.dates}</p>
-            {r.work.map(w => <p key={w} class="role-text">{w}</p>)}
-            <p class="tools role-text">{r.tools}</p>
           </div>
-          <div class="on-field role-people">
-            <h4>With people</h4>
-            <p>{r.people}</p>
+          <div class="on-field role-text">
+            {r.work.map(w => <p key={w}>{w}</p>)}
+            <Badges items={r.tools} />
           </div>
         </li>
       ))}

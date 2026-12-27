@@ -20,15 +20,15 @@ export const links = {
 export const intro = {
   engineer: {
     title: 'Full-stack software engineer',
-    text: 'I build with React, TypeScript, Python and AWS. Right now that’s a due-diligence platform for a government client.',
+    text: 'I build web front ends, APIs and data pipelines with React, TypeScript, Python, Node.js, SQL and AWS.',
   },
   delivery: {
     title: 'Experienced in client delivery',
-    text: 'At Deloitte I coordinate sprint planning and delivery, and demo our products to prospective clients. Before that I helped eight counties move to a new property tax system.',
+    text: 'I work directly with clients on requirements gathering, solution design, sprint planning, product demonstrations and training.',
   },
   short: {
     title: 'Full-stack software engineer with client delivery experience',
-    text: 'At Deloitte I’m leading a due-diligence platform for a government client.',
+    text: 'I build web front ends, APIs and data pipelines with React, TypeScript, Python and AWS. I also work directly with clients on requirements, solution design and product demonstrations.',
   },
 }
 
@@ -36,7 +36,7 @@ export type Project = {
   name: string
   summary: string
   detail: string
-  tools: string
+  tools: string[]
   note: string
   repo: string
   image: {
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       'A full single-player game. Pick a random board or any of 9,354 real episodes, type your answers, and it judges them.',
     detail:
       'The judging allows for spelling mistakes and different ways of writing a number. Clues come from a public dataset of about 544,000, covering seasons 1 to 42.',
-    tools: 'React, TypeScript, Python, FastAPI, Postgres, AWS',
+    tools: ['React', 'TypeScript', 'Python', 'FastAPI', 'Postgres', 'AWS'],
     note: 'It’s invite-only, so there’s no public demo.',
     repo: 'https://github.com/d-kilc/jeopardy',
     image: {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
       'Reads job postings, scores how well each one fits me and explains why, then drafts a resume and cover letter for me to review.',
     detail:
       'Every line it writes has to trace back to my real profile, and nothing is sent until I approve it. It has exactly one user.',
-    tools: 'TypeScript, React, Claude, AWS Lambda, DynamoDB',
+    tools: ['TypeScript', 'React', 'Claude', 'AWS Lambda', 'DynamoDB'],
     note: 'The screenshot uses made-up companies and applications.',
     repo: 'https://github.com/d-kilc/job-agent-public',
     image: {
@@ -94,9 +94,7 @@ export type Role = {
   title: string
   dates: string
   work: string[]
-  people: string
-  tools: string
-  current?: boolean
+  tools: string[]
 }
 
 export const roles: Role[] = [
@@ -104,26 +102,22 @@ export const roles: Role[] = [
     company: 'Deloitte',
     title: 'Software Engineer, Senior Consultant',
     dates: 'June 2024 to now',
-    current: true,
     work: [
       'I lead design and development of a due-diligence platform for a government client. It combines twelve datasets, automates more than 30 manual workflows and has cut analyst effort by 60 to 70 percent.',
-      'I’ve also built React interfaces and Python data pipelines for Splunk Enterprise.',
+      'I also coordinate sprint planning and delivery, and demo our products to prospective clients and people inside the firm.',
+      'Other work includes React interfaces and Python data pipelines for Splunk Enterprise.',
     ],
-    people:
-      'I coordinate sprint planning and delivery, and demo our products to prospective clients and people inside the firm.',
-    tools: 'React, TypeScript, Python, Node.js, AWS, Splunk',
+    tools: ['React', 'TypeScript', 'Python', 'Node.js', 'AWS', 'Splunk'],
   },
   {
     company: 'Deloitte',
     title: 'Software Engineer, Consultant',
     dates: 'June 2022 to May 2024',
     work: [
-      'I designed and built a map of predicted Arctic ice melt, with a geospatial data pipeline based on current climate research.',
-      'I was also lead front-end developer on an intelligence-gathering tool for a government client.',
+      'I designed and built a map of predicted Arctic ice melt, with a geospatial data pipeline based on current climate research. I also represented it at a major industry conference attended by more than 4,000 geospatial professionals.',
+      'I was lead front-end developer on an intelligence-gathering tool for a government client.',
     ],
-    people:
-      'I represented the ice map at a major industry conference, attended by more than 4,000 geospatial professionals.',
-    tools: 'React, Next.js, Vue, Node.js, AWS',
+    tools: ['React', 'Next.js', 'Vue', 'Node.js', 'AWS'],
   },
   {
     company: 'Tyler Technologies',
@@ -131,10 +125,9 @@ export const roles: Role[] = [
     dates: 'June 2020 to November 2021',
     work: [
       'I helped eight counties move to Tyler’s property tax and appraisal system, including converting their sensitive legacy data.',
-      'I managed three major customizations from requirements through testing.',
+      'I managed three major customizations from requirements through testing, and led training sessions for county officials on the technical side of administering property tax.',
     ],
-    people: 'I led training sessions for county officials on the technical side of administering property tax.',
-    tools: 'SQL Server, Power BI',
+    tools: ['SQL Server', 'Power BI'],
   },
   {
     company: 'Hitachi Vantara',
@@ -142,11 +135,10 @@ export const roles: Role[] = [
     dates: 'August 2019 to May 2020',
     work: [
       'I helped document the technical specifications for the pilot of a three-year, $150 million digital transformation.',
-      'I also built a graph database proof of concept that looks for possible fraud in Medicare claims.',
+      'I built a graph database proof of concept that looks for possible fraud in Medicare claims.',
+      'I also led a program for new hires across the Americas and hosted fireside chats to get feedback from the Chicago office.',
     ],
-    people:
-      'I led a program for new hires across the Americas and hosted fireside chats to get feedback from the Chicago office.',
-    tools: 'Neo4j, Tableau',
+    tools: ['Neo4j', 'Tableau'],
   },
 ]
 
