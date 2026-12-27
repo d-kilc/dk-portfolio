@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T12:50:00Z",
+  "title": "Design System: Daniel Kilcullen portfolio",
+  "extensions": {
+    "colorMeta": {
+      "crossword-blue": {
+        "role": "primary",
+        "displayName": "Crossword Blue",
+        "canonical": "#2b3fd6",
+        "tonalRamp": [
+          "#0d1452",
+          "#182485",
+          "#2436bd",
+          "#2b3fd6",
+          "#5a6bea",
+          "#8d99f2",
+          "#bcc5fa",
+          "#e9ecff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#11143a",
+        "tonalRamp": [
+          "#0b0e2a",
+          "#11143a",
+          "#2a2e5c",
+          "#4a4f7a",
+          "#767aa3",
+          "#a9afdc",
+          "#c9cee9",
+          "#eceeff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "One per section."
+      },
+      "item-title": {
+        "displayName": "Item title",
+        "purpose": "Projects, companies and groups."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Project summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "name-fill",
+        "value": "0.5s per square, 0.075s apart",
+        "purpose": "The name fills in on load. Off with reduced motion."
+      },
+      {
+        "name": "hover",
+        "value": "0.2s",
+        "purpose": "Button, link and clue hover colours."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-gutters",
+        "value": "700px"
+      },
+      {
+        "name": "columns",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action, once per view.",
+      "html": "<button class=\"ds-btn\">Get in touch</button>",
+      "css": ".ds-btn{font:600 16px 'Familjen Grotesk',system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid;cursor:pointer;background:var(--blue,#2b3fd6);border-color:var(--blue,#2b3fd6);color:#fff;transition:background-color .2s}.ds-btn:hover,.ds-btn:active{background:var(--ink,#11143a);border-color:var(--ink,#11143a);color:var(--paper,#fff)}.ds-btn:focus-visible{outline:3px solid var(--link,#2b3fd6);outline-offset:3px}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "The second action beside a primary button.",
+      "html": "<button class=\"ds-quiet\">Projects</button>",
+      "css": ".ds-quiet{font:600 16px 'Familjen Grotesk',system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid;cursor:pointer;background:transparent;border-color:var(--line,#11143a);color:var(--ink,#11143a);transition:background-color .2s}.ds-quiet:hover,.ds-quiet:active{background:var(--word,#d3daff)}.ds-quiet:focus-visible{outline:3px solid var(--link,#2b3fd6);outline-offset:3px}"
+    },
+    {
+      "name": "Squares",
+      "kind": "custom",
+      "refersTo": "square",
+      "description": "Letters in touching squares that share one line. The active square is solid blue.",
+      "html": "<div class=\"ds-row\"><span>N</span><span class=\"ds-on\">I</span><span>L</span></div>",
+      "css": ".ds-row{display:flex}.ds-row span{display:grid;place-items:center;width:64px;height:64px;font:700 38px/1 'Familjen Grotesk',system-ui,sans-serif;background:var(--paper,#fff);color:var(--ink,#11143a);outline:2px solid var(--line,#11143a);outline-offset:-1px}.ds-row .ds-on{background:var(--blue,#2b3fd6);color:#fff}"
+    },
+    {
+      "name": "Clue",
+      "kind": "nav",
+      "refersTo": "square-active",
+      "description": "Selects a word in the playable crossword.",
+      "html": "<button class=\"ds-clue\"><b>1</b> What my Arctic map predicted would melt (3)</button>",
+      "css": ".ds-clue{display:flex;gap:16px;align-items:center;min-height:44px;padding:8px;border:0;background:var(--word,#d3daff);color:var(--ink,#11143a);font:400 17px/1.3 'Familjen Grotesk',system-ui,sans-serif;text-align:left;cursor:pointer}.ds-clue:focus-visible{outline:3px solid var(--link,#2b3fd6);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two Words Crossing",
+    "overview": "Daniel's first and last names share a letter, so the page opens with them as a two-word crossword and introduces him with its clue. Everything after that is plain: clear headings, short factual copy, and content held in squares that touch.\n\nThe puzzle appears at full strength in three places only: the name, the playable crossword in About, and HELLO in Contact. Between them the squares are just boxes for content.",
+    "keyCharacteristics": [
+      "White pages alternating with full-width blue sections",
+      "Square corners and shared lines, no shadows",
+      "One typeface in four weights",
+      "Phone layout first, with KILCULLEN's nine squares spanning the screen"
+    ],
+    "rules": [
+      {
+        "name": "The Active Square Rule",
+        "body": "Solid blue on a white section means \"this one\": the crossing letter, the focused square, the current job, the main action. Nothing else on white is filled blue.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do start from the phone layout and check it at 320px.",
+      "Do write matter-of-fact copy in short sentences, using only facts Daniel has confirmed.",
+      "Do check both themes, and keep text contrast at 4.5:1 or better."
+    ],
+    "donts": [
+      "Don't add more crossword words to the hero; Daniel found the fuller grid too busy.",
+      "Don't use slogans or three-part lists of accomplishments in the introduction.",
+      "Don't add rounded corners, shadows or a second accent colour."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "028b3c58463bd99c5f8b51a87c00a9cff2116bfbc5b7ede8ef32da1b66cdb293"
+  }
+}

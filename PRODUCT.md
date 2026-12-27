@@ -20,11 +20,12 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 
 ## Capabilities and Constraints
 
-- Single-page site built with Preact, TypeScript and Vite, with framer-motion for animation and Font Awesome icons loaded from a CDN.
-- Current sections, in order: About Me, Education, Experience, Certifications, Contact, plus a navigation bar, mobile menu and light/dark theme toggle.
-- Content lives in the components under `src/components/content/`.
+- Single-page site built with Preact, TypeScript and Vite, with a self-hosted typeface, CSS animation and no outside requests.
+- Current sections, in order: the name crossword, Projects, Experience (with school and past certifications), About (with a playable crossword), Contact, plus navigation and a light/dark theme toggle.
+- Designed mobile-first, and must also look good on desktop (owner's requirement).
+- All copy and facts live in `src/content.ts`, except the About text in `src/components/About.tsx`.
 - Nothing about the current site is fixed: content wording, the single-page structure and the theme toggle are all open to change (confirmed by the owner).
-- Undecided: whether the site should also showcase individual projects. No project section exists today.
+- Projects shown: Jeopardy! and Job Agent (chosen by the owner). Undecided: whether to link their repositories.
 
 ## Brand Commitments
 
@@ -33,11 +34,12 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 
 ## Evidence on Hand
 
-- Work history: Deloitte (Software Engineer, Consultant then Senior Consultant, June 2022 to present), Tyler Technologies (2020 to 2021), Hitachi Vantara (2019 to 2020), with role bullets and technology badges in `src/components/content/WorkExperience.tsx`.
-- Education: Flatiron School full-stack bootcamp (2022); Indiana University Kelley School of Business, M.S. Information Systems (2019) and B.S. Business (2018), in `src/components/content/Education.tsx`.
-- Certifications: AWS Certified Developer Associate and AWS Certified Cloud Practitioner, with issue and expiry dates, in `src/components/content/Certifications.tsx`.
+- Work history: Deloitte (Software Engineer, Consultant then Senior Consultant, June 2022 to present), Tyler Technologies (2020 to 2021), Hitachi Vantara (2019 to 2020), with role bullets and technology badges in `src/content.ts`.
+- Education: Flatiron School full-stack bootcamp (2022); Indiana University Kelley School of Business, M.S. Information Systems (2019) and B.S. Business (2018), in `src/content.ts`.
+- Certifications: AWS Certified Developer Associate and AWS Certified Cloud Practitioner, both expired and shown as past (owner's decision), in `src/content.ts`.
 - Portrait photo at `src/assets/avi.jpg`.
-- Not on hand, do not fabricate: project case studies, screenshots of client work, testimonials, metrics beyond those already written in the work history.
+- Projects: facts from the Jeopardy! and Job Agent READMEs. Screenshots were captured from local runs on 2026-12-27; Job Agent's show its fictional preview data.
+- Not on hand, do not fabricate: project usage numbers, screenshots of client work, testimonials, metrics beyond those already written in the work history.
 
 ## Product Principles
 

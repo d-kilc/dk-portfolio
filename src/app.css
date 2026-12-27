@@ -282,7 +282,7 @@ h2 { margin-bottom: clamp(24px, 4vw, 40px); }
 .puzzle .here:focus-within { background: var(--blue); color: var(--on-blue); }
 
 .clues { display: grid; gap: 20px; }
-.clues h4 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 700; }
+.clues h4 { margin: 0 0 4px; padding-left: 8px; font-size: 1.0625rem; font-weight: 700; }
 .clue-button {
   display: grid;
   grid-template-columns: 1.5rem 1fr;
