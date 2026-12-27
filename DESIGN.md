@@ -41,6 +41,34 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
+  project-title:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.7rem + 1.2vw, 2.75rem)"
+    fontWeight: 700
+  contact-link:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(1.375rem, 1rem + 1.7vw, 2.25rem)"
+    fontWeight: 700
+  about-text:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 400
+  nav:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem)"
+    fontWeight: 600
+  nav-smallest-phones:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+  button:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+  button-wide:
+    fontFamily: "Familjen Grotesk, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
 rounded:
   none: "0px"
 spacing:
