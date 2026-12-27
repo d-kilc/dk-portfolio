@@ -21,16 +21,18 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 ## Capabilities and Constraints
 
 - Single-page site built with Preact, TypeScript and Vite, with a self-hosted typeface, CSS animation and no outside requests.
-- Current sections, in order: the name and introduction, Projects, Experience (with school and past certifications), About, Contact, plus navigation and a light/dark theme toggle.
-- Black and white split-page design (owner's choice over a crossword theme and five other palettes). Dark mode swaps the two halves.
+- Current sections, in order: the name and introduction, About, Projects, Experience (with school and past certifications), Contact, plus navigation.
+- Black and white split-page design (owner's choice over a crossword theme and five other palettes). One theme only; the owner had the dark mode toggle removed because it just swapped the halves.
 - Designed mobile-first, and must also look good on desktop (owner's requirement).
 - All copy and facts live in `src/content.ts`, except the About text in `src/components/About.tsx`.
-- Nothing about the current site is fixed: content wording, the single-page structure and the theme toggle are all open to change (confirmed by the owner).
+- Nothing about the current site is fixed: content wording and the single-page structure are open to change (confirmed by the owner).
 - Projects shown: Jeopardy! and Job Agent (chosen by the owner). Each links to its GitHub repository; Job Agent's is `job-agent-public`.
 
 ## Brand Commitments
 
 - Name: Daniel Kilcullen.
+- The introduction lists skills only, technical and client-facing. Specific work belongs in Projects and Experience (owner's requirement).
+- The introduction and About describe skills in general, not one industry (owner's requirement).
 - Existing voice in the About text is first-person, friendly and plain-spoken. It may be revised.
 
 ## Evidence on Hand

@@ -8,8 +8,6 @@ colors:
   rule-on-white: "#d8d8db"
   soft-on-black: "#b6b6ba"
   rule-on-black: "#3b3b40"
-  night-white: "#f4f4f2"
-  night-rule: "#d0d0d2"
 typography:
   name:
     fontFamily: "Mona Sans, system-ui, sans-serif"
@@ -41,11 +39,11 @@ typography:
     fontWeight: 800
   project-title:
     fontFamily: "Mona Sans, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 4cqi, 4.25rem)"
+    fontSize: "clamp(2.25rem, 4cqi, 4.25rem)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.03em"
-  company:
+  credential-group:
     fontFamily: "Mona Sans, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 2.4cqi, 2.375rem)"
     fontWeight: 800
@@ -59,15 +57,11 @@ typography:
     fontFamily: "Mona Sans, system-ui, sans-serif"
     fontSize: "clamp(1.375rem, 6.6cqi, 2.5rem)"
     fontWeight: 700
-  people:
+  badge:
     fontFamily: "Mona Sans, system-ui, sans-serif"
-    fontSize: "clamp(1.25rem, 1.8cqi, 1.75rem)"
-    fontWeight: 400
-    lineHeight: 1.35
-  people-heading-phone:
-    fontFamily: "Mona Sans, system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 700
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.4
   about:
     fontFamily: "Mona Sans, system-ui, sans-serif"
     fontSize: "clamp(1.1875rem, 1.6cqi, 1.5rem)"
@@ -75,6 +69,10 @@ typography:
   lead:
     fontFamily: "Mona Sans, system-ui, sans-serif"
     fontSize: "1.25rem"
+    fontWeight: 400
+  lead-wide:
+    fontFamily: "Mona Sans, system-ui, sans-serif"
+    fontSize: "1.375rem"
     fontWeight: 400
   hero-text:
     fontFamily: "Mona Sans, system-ui, sans-serif"
@@ -113,6 +111,11 @@ components:
   button-on-black-hover:
     backgroundColor: "{colors.black}"
     textColor: "{colors.white}"
+  badge-on-black:
+    backgroundColor: "{colors.rule-on-black}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.none}"
+    padding: "5px 11px"
 ---
 
 # Design System: Daniel Kilcullen portfolio
@@ -121,7 +124,7 @@ components:
 
 **Creative North Star: "The Seam"**
 
-The page is half white and half black, and Daniel's name runs across both, changing colour where they meet. The white side holds the technical work. The black side holds the work with people. The layout shows both, so the copy doesn't have to say it.
+The page is half white and half black, and Daniel's name runs across both, changing colour where they meet. In the introduction the white side lists technical skills and the black side lists client delivery skills. Below that, the white side shows what something is and the black side explains it.
 
 **Key Characteristics:**
 - One seam: down the middle on wide screens, across the page on phones
@@ -137,7 +140,7 @@ Black, white and a softer grey for each.
 ### Neutral
 - **White side** (#ffffff, text #141416): secondary text #56565b, rules #d8d8db.
 - **Black side** (#141416, text #ffffff): secondary text #b6b6ba, rules #3b3b40.
-- **Dark mode** swaps the sides. The light side drops to #f4f4f2 with #d0d0d2 rules.
+- There is one theme. The page is already half dark, so it looks the same whatever the visitor's system setting.
 
 ### Named Rules
 **The Real Colour Rule.** Colour comes only from the project screenshots. The photo is black and white and the interface never adds any.
@@ -149,9 +152,10 @@ Black, white and a softer grey for each.
 ### Hierarchy
 - **Name** (800): as wide as the page. The email address in Contact is set the same way, so the page ends as it began.
 - **Section title** (800, 7.6% of the page width; 15.2% on phones)
-- **Project and company names** (800, 1.75 to 4.25rem)
+- **Project and company names** (800, 2.25 to 4.25rem)
+- **School and Past certifications** (800, 1.75 to 2.375rem)
 - **Hero headings** (700, 1.375 to 2.5rem)
-- **Work with people** (400, 1.25 to 1.75rem on wide screens): larger than the technical text because there is less of it.
+- **Badges** (600, 0.9375rem)
 - **Body** (400, 1.0625rem, 1.5): lines stay under 36rem.
 
 ## Layout
@@ -164,7 +168,7 @@ Flat. The only overlap is the photo, which stands on the seam.
 
 ## Shapes
 
-Square corners everywhere. Rows in Experience are separated by a 1px rule.
+Square corners everywhere, badges included. Rows in Experience are separated by a 1px rule.
 
 ## Components
 
@@ -178,21 +182,24 @@ Every block of content belongs to one side and takes its colours from it.
 Solid rectangles in the text colour of their side, 48px tall. On hover they invert.
 
 ### Navigation
-Four text links and the theme toggle in a sticky bar that is split like the page. All four links fit on a 320px phone, so there is no menu button.
+Four text links in a sticky bar that is split like the page. About, Projects and Experience sit at the left and Contact at the far right, on the black side. All four fit on a 320px phone, so there is no menu button.
 
-### Theme toggle
-A circle half filled, drawn as a small copy of the page. Pressing it sweeps the new theme in from the right.
+### Badges
+Technologies in Projects and Experience, one flat grey rectangle each. They have no outline or solid fill, so they don't look like buttons.
+
+### Experience rows
+Company, title and dates on the white side; everything about the role, client work included, on the black side, ending in badges.
 
 ### Motion
-On load the black side sweeps in and recolours the name as it passes (1.1s). The theme toggle reuses the sweep (0.7s). With reduced motion both are instant.
+On load the black side sweeps in and recolours the name as it passes (1.1s). With reduced motion it is already in place.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** start from the phone layout and check it at 320px.
-- **Do** put technical work on the white side and work with people on the black side.
+- **Do** list skills in the introduction and leave specific work to Projects and Experience.
 - **Do** write matter-of-fact copy in short sentences, using only facts Daniel has confirmed.
-- **Do** check both themes, and keep text contrast at 4.5:1 or better.
+- **Do** keep text contrast at 4.5:1 or better.
 
 ### Don't:
 - **Don't** let body text cross the seam.
@@ -200,3 +207,5 @@ On load the black side sweeps in and recolours the name as it passes (1.1s). The
 - **Don't** bring back the crossword theme; Daniel found it random.
 - **Don't** use slogans or three-part lists of accomplishments in the introduction.
 - **Don't** add rounded corners or shadows.
+- **Don't** give work with people its own label or column in Experience. Daniel found "With people" awkward.
+- **Don't** bring back the dark mode toggle. It only swapped the two halves.

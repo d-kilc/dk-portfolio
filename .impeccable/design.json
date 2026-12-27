@@ -46,19 +46,19 @@
       },
       "project-title": {
         "displayName": "Project title",
-        "purpose": "Project names."
-      },
-      "company": {
-        "displayName": "Company",
-        "purpose": "Companies and credential groups."
-      },
-      "people": {
-        "displayName": "People",
-        "purpose": "Work with people in Experience."
+        "purpose": "Project and company names."
       },
       "body": {
         "displayName": "Body",
         "purpose": "Everything else."
+      },
+      "credential-group": {
+        "displayName": "Credential group",
+        "purpose": "School and Past certifications."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Technologies in Projects and Experience."
       }
     },
     "shadows": [],
@@ -67,11 +67,6 @@
         "name": "arrive",
         "value": "1.1s cubic-bezier(0.16, 1, 0.3, 1)",
         "purpose": "The black side sweeps in on load. Off with reduced motion."
-      },
-      {
-        "name": "swap",
-        "value": "0.7s cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The new theme sweeps in from the right."
       },
       {
         "name": "hover",
@@ -110,11 +105,19 @@
       "description": "Text drawn in both colours, each clipped to its half.",
       "html": "<div class=\"ds-seam\"><span>Projects</span><span aria-hidden=\"true\">Projects</span></div>",
       "css": ".ds-seam{display:grid;text-align:center;padding:32px 0;font:800 72px/1 'Mona Sans',system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(90deg,#fff 50%,#141416 50%)}.ds-seam span{grid-area:1/1;color:#141416;clip-path:inset(-20% 50% -20% 0)}.ds-seam span+span{color:#fff;clip-path:inset(-20% 0 -20% 50%)}"
+    },
+    {
+      "name": "Badge",
+      "kind": "custom",
+      "refersTo": "badge-on-black",
+      "description": "One technology. Flat grey, so it does not look like a button.",
+      "html": "<span class=\"ds-badge\">TypeScript</span>",
+      "css": ".ds-badge{display:inline-block;padding:5px 11px;background:#3b3b40;color:#ffffff;font:600 15px/1.4 'Mona Sans',system-ui,sans-serif}"
     }
   ],
   "narrative": {
     "northStar": "The Seam",
-    "overview": "The page is half white and half black, and Daniel's name runs across both, changing colour where they meet. The white side holds the technical work. The black side holds the work with people. The layout shows both, so the copy doesn't have to say it.",
+    "overview": "The page is half white and half black, and Daniel's name runs across both, changing colour where they meet. In the introduction the white side lists technical skills and the black side lists client delivery skills. Below that, the white side shows what something is and the black side explains it.",
     "keyCharacteristics": [
       "One seam: down the middle on wide screens, across the page on phones",
       "Big type that crosses the seam; everything else stays on its own side",
@@ -131,21 +134,23 @@
     ],
     "dos": [
       "Do start from the phone layout and check it at 320px.",
-      "Do put technical work on the white side and work with people on the black side.",
+      "Do list skills in the introduction and leave specific work to Projects and Experience.",
       "Do write matter-of-fact copy in short sentences, using only facts Daniel has confirmed.",
-      "Do check both themes, and keep text contrast at 4.5:1 or better."
+      "Do keep text contrast at 4.5:1 or better."
     ],
     "donts": [
       "Don't let body text cross the seam.",
       "Don't add an accent colour. Daniel compared six palettes, had already turned down blue, and chose black and white.",
       "Don't bring back the crossword theme; Daniel found it random.",
       "Don't use slogans or three-part lists of accomplishments in the introduction.",
-      "Don't add rounded corners or shadows."
+      "Don't add rounded corners or shadows.",
+      "Don't give work with people its own label or column in Experience. Daniel found \"With people\" awkward.",
+      "Don't bring back the dark mode toggle. It only swapped the two halves."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "f37741c6560755d3a3940a75ab169e194c08f91b1bfc97b194022851b3c1f92f"
+    "digest": "20d50dd719182cf91134476c6a2062e6203491c2674ecbaee9816e1f7fb3458f"
   }
 }
