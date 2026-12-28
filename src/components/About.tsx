@@ -15,8 +15,8 @@ const About = () => (
       </div>
       <div class="on-field">
         <p>
-          Outside work it’s cycling, <a href={links.letterboxd}>films</a>,{' '}
-          <a href={links.goodreads}>books</a>, puzzles, and time with friends and family.
+          Outside work I love cycling, <a href={links.letterboxd}>films</a>,{' '}
+          <a href={links.goodreads}>books</a>, puzzles, and sports.
         </p>
       </div>
     </div>
