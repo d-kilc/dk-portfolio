@@ -9,9 +9,9 @@ related_targets: []
 
 Scope: the whole single-page site. Mode: experience. Audience: recruiters and hiring managers, often on a phone from a LinkedIn or resume link, then again on a laptop.
 Job: see who Daniel is, what Daniel has built, and that the work covers both engineering and people, without the page saying so as a slogan.
-Proof: three real projects with real screenshots (Stadium Explorer, Jeopardy!, Job Agent), four real roles, degrees, past AWS certifications.
+Proof: three real projects with real screenshots (Lanewise, Stadium Explorer, Jeopardy!), four real roles, degrees, past AWS certifications.
 Constraints: mobile-first and good on desktop; black and white; one theme, no toggle; matter-of-fact copy; no invented claims; photo kept for now.
-Open decisions: final wording of the client delivery line; photo size; whether Job Agent stays.
+Open decisions: final wording of the client delivery line; photo size.
 
 ## Direction contract
 

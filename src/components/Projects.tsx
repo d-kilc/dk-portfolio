@@ -15,7 +15,7 @@ const Projects = () => (
             <source media="(max-width: 599px)" srcset={p.image.phone.src} width={p.image.phone.width} height={p.image.phone.height} />
             <img
               src={p.image.large}
-              srcset={`${p.image.small} 900w, ${p.image.large} 1600w`}
+              srcset={`${p.image.small} 900w, ${p.image.large} ${p.image.width}w`}
               sizes="(min-width: 900px) 45vw, 95vw"
               width={p.image.width}
               height={p.image.height}
@@ -28,6 +28,7 @@ const Projects = () => (
           <h3 class="big">{p.name}</h3>
           <p class="lead">{p.summary}</p>
           <p>{withLinks(p.detail)}</p>
+          {p.engineering && <p>{withLinks(p.engineering)}</p>}
           <p class="soft">{withLinks(p.note)}</p>
           <Badges items={p.tools} />
           <p class="project-links">

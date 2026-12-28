@@ -3,9 +3,9 @@
 import jeopardy900 from './assets/jeopardy-900.webp'
 import jeopardy1600 from './assets/jeopardy-1600.webp'
 import jeopardyPhone from './assets/jeopardy-phone-800.webp'
-import jobAgent900 from './assets/job-agent-900.webp'
-import jobAgent1600 from './assets/job-agent-1600.webp'
-import jobAgentPhone from './assets/job-agent-phone-800.webp'
+import lanewise900 from './assets/lanewise-900.webp'
+import lanewise1440 from './assets/lanewise-1440.webp'
+import lanewisePhone from './assets/lanewise-phone-780.webp'
 import stadiums900 from './assets/stadium-explorer-900.webp'
 import stadiums1600 from './assets/stadium-explorer-1600.webp'
 import stadiumsPhone from './assets/stadium-explorer-phone-800.webp'
@@ -42,6 +42,8 @@ export type Project = {
   name: string
   summary: string
   detail: Copy
+  /** A second paragraph, for how it was engineered. */
+  engineering?: Copy
   tools: string[]
   note: Copy
   /** Only for projects anyone can open. */
@@ -59,6 +61,27 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    name: 'Lanewise',
+    summary:
+      'An AI bike route planner. Describe a ride, like “2 hours, mostly flat, coffee halfway”, and get up to three loops on a map. Then change them by chatting.',
+    detail:
+      'I love biking, but I usually end up riding the same routes over and over, so I built this to add some variety. Claude turns the plain-English request into a plan and explains the results, but it never supplies a geographic fact. Routes, distances and places come from a routing engine, map data and my own loop generator, and code checks Claude’s text against that data.',
+    engineering:
+      'The server checks a daily budget before every paid call, and more than 300 tests run on each push. I tested two models on 28 requests. Claude Haiku 5.5 understood 27 and Opus 5.6 understood all 28, but Haiku costs about a fortieth as much, so I chose it.',
+    tools: ['Next.js', 'React', 'TypeScript', 'Claude', 'Redis', 'MapLibre GL'],
+    note: '“Quiet” roads are estimated from road types, and none of the loops have been test-ridden. Stops or road types can be missing when the free map server is busy. Map data is from OpenStreetMap.',
+    site: 'https://lanewise-eta.vercel.app',
+    repo: 'https://github.com/d-kilc/lanewise',
+    image: {
+      phone: { src: lanewisePhone, width: 780, height: 1400 },
+      small: lanewise900,
+      large: lanewise1440,
+      width: 1440,
+      height: 900,
+      alt: 'Three bike loops from Utrecht on a map, with figures for distance, climbing and quiet roads.',
+    },
+  },
   {
     name: 'Stadium Explorer',
     summary:
@@ -100,24 +123,6 @@ export const projects: Project[] = [
       width: 1600,
       height: 853,
       alt: 'A Jeopardy! board with six categories, including Cal Tech and Fonda the Movies, and clues from $200 to $1,000.',
-    },
-  },
-  {
-    name: 'Job Agent',
-    summary:
-      'Reads job postings, scores how well each one fits me and explains why, then drafts a resume and cover letter for me to review.',
-    detail:
-      'I wanted to learn to build with AI on a real problem, so I used my own job search. Claude does the scoring and writing, and every line is checked against my real profile. Nothing is sent until I approve it.',
-    tools: ['TypeScript', 'React', 'Claude', 'AWS Lambda', 'DynamoDB'],
-    note: 'The screenshot uses made-up companies and applications.',
-    repo: 'https://github.com/d-kilc/job-agent-public',
-    image: {
-      phone: { src: jobAgentPhone, width: 800, height: 1185 },
-      small: jobAgent900,
-      large: jobAgent1600,
-      width: 1600,
-      height: 1147,
-      alt: 'The Job Agent review screen for a sample posting, showing one question that still needs an answer before it can be approved.',
     },
   },
 ]
