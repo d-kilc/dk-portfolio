@@ -89,7 +89,7 @@ export const projects: Project[] = [
     summary:
       'A full single-player game. Pick a random board or any of 9,354 real episodes, type your answers, and it judges them.',
     detail:
-      'The judging allows for spelling mistakes and different ways of writing a number. Clues come from a public dataset of about 544,000, covering seasons 1 to 42.',
+      'I love trivia and Jeopardy, and I wanted a free-response version to play, so I built it myself. A Python API sets up the boards and checks typed answers, allowing for spelling mistakes and different ways of writing a number. It uses a public dataset of about 544,000 clues from seasons 1 to 42.',
     tools: ['React', 'TypeScript', 'Python', 'FastAPI', 'Postgres', 'AWS'],
     note: 'It’s invite-only, so there’s no public demo.',
     repo: 'https://github.com/d-kilc/jeopardy',
