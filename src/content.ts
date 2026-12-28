@@ -107,7 +107,7 @@ export const projects: Project[] = [
     summary:
       'Reads job postings, scores how well each one fits me and explains why, then drafts a resume and cover letter for me to review.',
     detail:
-      'Every line it writes has to trace back to my real profile, and nothing is sent until I approve it. It has exactly one user.',
+      'I wanted to learn to build with AI on a real problem, so I used my own job search. Claude does the scoring and writing, and every line is checked against my real profile. Nothing is sent until I approve it.',
     tools: ['TypeScript', 'React', 'Claude', 'AWS Lambda', 'DynamoDB'],
     note: 'The screenshot uses made-up companies and applications.',
     repo: 'https://github.com/d-kilc/job-agent-public',
