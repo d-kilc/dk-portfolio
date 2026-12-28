@@ -63,11 +63,8 @@ export const projects: Project[] = [
     name: 'Stadium Explorer',
     summary:
       'A map of where teams in seven pro leagues play now, where they used to play, and the routes they took between cities.',
-    detail: [
-      'I started it years ago, typing stadium records by hand, and gave up after 30 ballparks. Now a script builds the data: 393 stadiums, and 47 teams that changed cities. Former homes show the name a team used then, so ',
-      { text: 'Ebbets Field', href: 'https://d-kilc.github.io/stadium-explorer/#ebbets-field' },
-      ' says Brooklyn Dodgers.',
-    ],
+    detail:
+      'Inspired by my love of sports and geography. A script builds the dataset from Wikidata, Wikipedia and my own records, and the map draws each team’s route from one city to the next. It covers 393 stadiums and 47 teams that changed cities.',
     tools: ['React', 'TypeScript', 'Vite', 'MapLibre GL'],
     note: [
       'The arena photo is by ',
