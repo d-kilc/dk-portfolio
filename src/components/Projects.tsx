@@ -28,7 +28,6 @@ const Projects = () => (
           <h3 class="big">{p.name}</h3>
           <p class="lead">{p.summary}</p>
           <p>{withLinks(p.detail)}</p>
-          {p.engineering && <p>{withLinks(p.engineering)}</p>}
           <p class="soft">{withLinks(p.note)}</p>
           <Badges items={p.tools} />
           <p class="project-links">

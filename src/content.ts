@@ -42,8 +42,6 @@ export type Project = {
   name: string
   summary: string
   detail: Copy
-  /** A second paragraph, for how it was engineered. */
-  engineering?: Copy
   tools: string[]
   note: Copy
   /** Only for projects anyone can open. */
@@ -67,8 +65,6 @@ export const projects: Project[] = [
       'An AI bike route planner. Describe a ride, like “2 hours, mostly flat, coffee halfway”, and get up to three loops on a map. Then change them by chatting.',
     detail:
       'I love biking, but I usually end up riding the same routes over and over, so I built this to add some variety. Claude turns the plain-English request into a plan and explains the results, but it never supplies a geographic fact. Routes, distances and places come from a routing engine, map data and my own loop generator, and code checks Claude’s text against that data.',
-    engineering:
-      'The server checks a daily budget before every paid call, and more than 300 tests run on each push. I tested two models on 28 requests. Claude Haiku 5.5 understood 27 and Opus 5.6 understood all 28, but Haiku costs about a fortieth as much, so I chose it.',
     tools: ['Next.js', 'React', 'TypeScript', 'Claude', 'Redis', 'MapLibre GL'],
     note: '“Quiet” roads are estimated from road types, and none of the loops have been test-ridden. Stops or road types can be missing when the free map server is busy. Map data is from OpenStreetMap.',
     site: 'https://lanewise-eta.vercel.app',
