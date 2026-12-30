@@ -26,7 +26,8 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 - Designed mobile-first, and must also look good on desktop (owner's requirement).
 - All copy and facts live in `src/content.ts`, except the About text in `src/components/About.tsx`.
 - Nothing about the current site is fixed: content wording and the single-page structure are open to change (confirmed by the owner).
-- Projects shown: Lanewise, Stadium Explorer and Jeopardy! (chosen by the owner). Each links to its GitHub repository. Lanewise and Stadium Explorer also link to their live sites.
+- Projects shown: Wikipin, Lanewise, Stadium Explorer and Jeopardy! (chosen by the owner). Each links to its GitHub repository. Wikipin, Lanewise and Stadium Explorer also link to their live sites.
+- Wikipin's link, wikipin.app, was added before that address was live (owner's choice, 2026-12-30). Its text must keep the credit for Wikipedia's categories and say it isn't affiliated with the Wikimedia Foundation. Its pictures may only show the public practice puzzles, because the daily ones contain answers.
 - Stadium Explorer has only been tested in Chromium, so don't claim wider browser support for it. Its arena photo is CC BY 4.0 and must keep its credit.
 - Lanewise's text keeps its limits: quiet roads are estimated from road types, the loops haven't been test-ridden, and stops or road types can be missing when the map server is busy.
 
@@ -43,7 +44,7 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 - Education: Flatiron School full-stack bootcamp (2022); Indiana University Kelley School of Business, M.S. Information Systems (2019) and B.S. Business (2018), in `src/content.ts`.
 - Certifications: AWS Certified Developer Associate and AWS Certified Cloud Practitioner, both expired and shown as past (owner's decision), in `src/content.ts`.
 - Portrait photo at `src/assets/avi.jpg`.
-- Projects: facts from the Lanewise, Stadium Explorer and Jeopardy! READMEs. Lanewise's screenshots come from its repository. Stadium Explorer's come from its live site. Jeopardy!'s were captured from a local run on 2026-12-27.
+- Projects: facts from the Wikipin, Lanewise, Stadium Explorer and Jeopardy! READMEs. Wikipin's screenshots show its practice puzzle and were captured from its test site on 2026-12-30. Lanewise's screenshots come from its repository. Stadium Explorer's come from its live site. Jeopardy!'s were captured from a local run on 2026-12-27.
 - Not on hand, do not fabricate: project usage numbers, screenshots of client work, testimonials, metrics beyond those already written in the work history.
 
 ## Product Principles

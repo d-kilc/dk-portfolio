@@ -9,6 +9,9 @@ import lanewisePhone from './assets/lanewise-phone-780.webp'
 import stadiums900 from './assets/stadium-explorer-900.webp'
 import stadiums1600 from './assets/stadium-explorer-1600.webp'
 import stadiumsPhone from './assets/stadium-explorer-phone-800.webp'
+import wikipin900 from './assets/wikipin-900.webp'
+import wikipin1600 from './assets/wikipin-1600.webp'
+import wikipinPhone from './assets/wikipin-phone-780.webp'
 
 export const email = 'dkilcullen25@gmail.com'
 
@@ -59,6 +62,29 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    name: 'Wikipin',
+    summary:
+      'A daily map game inspired by Catfishing and MapTap. Given a few Wikipedia categories, like “Penguin colonies”, “Nature reserves” and “Prison islands”, pin the location on a world map.',
+    detail:
+      'A program collects well-known places from Wikidata and Wikipedia, sorts their categories by how much they give away, and picks five places for each daily game. Results can be shared with friends.',
+    tools: ['React', 'TypeScript', 'Vite', 'MapLibre GL', 'AWS'],
+    note: [
+      'The clues are category names from Wikipedia, ',
+      { text: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      '. Wikipin isn’t affiliated with the Wikimedia Foundation. Map data is from OpenStreetMap.',
+    ],
+    site: 'https://wikipin.app',
+    repo: 'https://github.com/d-kilc/wikipin',
+    image: {
+      phone: { src: wikipinPhone, width: 780, height: 1440 },
+      small: wikipin900,
+      large: wikipin1600,
+      width: 1600,
+      height: 1000,
+      alt: 'A round of Wikipin on a dark map, with a pin in Namibia and the clues Penguin colonies, Nature reserves and Prison islands.',
+    },
+  },
   {
     name: 'Lanewise',
     summary:
