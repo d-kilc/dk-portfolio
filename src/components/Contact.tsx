@@ -1,5 +1,6 @@
 import { email, links } from '../content'
 import Cut from './Cut'
+import OutLink from './OutLink'
 
 const [user, domain] = email.split('@')
 
@@ -15,10 +16,10 @@ const Contact = () => (
         <p class="soft">Built with Preact and Vite.</p>
       </div>
       <ul class="on-field">
-        <li><a href={links.linkedin}>LinkedIn</a></li>
-        <li><a href={links.github}>GitHub</a></li>
-        <li><a href={links.letterboxd}>Letterboxd</a></li>
-        <li><a href={links.goodreads}>Goodreads</a></li>
+        <li><OutLink href={links.linkedin}>LinkedIn</OutLink></li>
+        <li><OutLink href={links.github}>GitHub</OutLink></li>
+        <li><OutLink href={links.letterboxd}>Letterboxd</OutLink></li>
+        <li><OutLink href={links.goodreads}>Goodreads</OutLink></li>
       </ul>
     </div>
   </section>

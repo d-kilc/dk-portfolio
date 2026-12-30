@@ -1,9 +1,10 @@
 import { projects, type Copy } from '../content'
 import Badges from './Badges'
 import Cut from './Cut'
+import OutLink from './OutLink'
 
 const withLinks = (copy: Copy) =>
-  typeof copy === 'string' ? copy : copy.map(c => (typeof c === 'string' ? c : <a key={c.href} href={c.href}>{c.text}</a>))
+  typeof copy === 'string' ? copy : copy.map(c => (typeof c === 'string' ? c : <OutLink key={c.href} href={c.href}>{c.text}</OutLink>))
 
 const Projects = () => (
   <section id="projects" aria-labelledby="projects-title">
@@ -31,8 +32,8 @@ const Projects = () => (
           <p class="soft">{withLinks(p.note)}</p>
           <Badges items={p.tools} />
           <p class="project-links">
-            {p.site && <a href={p.site} aria-label={`${p.name} live site`}>Live site</a>}
-            <a href={p.repo} aria-label={`${p.name} code on GitHub`}>Code on GitHub</a>
+            {p.site && <OutLink href={p.site} aria-label={`${p.name} live site`}>Live site</OutLink>}
+            <OutLink href={p.repo} aria-label={`${p.name} code on GitHub`}>Code on GitHub</OutLink>
           </p>
         </div>
       </article>

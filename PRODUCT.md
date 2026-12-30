@@ -24,6 +24,7 @@ Visitors typically review the site alongside a resume or LinkedIn profile while 
 - Current sections, in order: the name and introduction, About, Projects, Experience (with school and past certifications), Contact, plus navigation.
 - Black and white split-page design (owner's choice over a crossword theme and five other palettes). One theme only; the owner had the dark mode toggle removed because it just swapped the halves.
 - Designed mobile-first, and must also look good on desktop (owner's requirement).
+- Links to other sites open in a new tab (owner's requirement). They use `src/components/OutLink.tsx`.
 - All copy and facts live in `src/content.ts`, except the About text in `src/components/About.tsx`.
 - Nothing about the current site is fixed: content wording and the single-page structure are open to change (confirmed by the owner).
 - Projects shown: Wikipin, Lanewise, Stadium Explorer and Jeopardy! (chosen by the owner). Each links to its GitHub repository. Wikipin, Lanewise and Stadium Explorer also link to their live sites.

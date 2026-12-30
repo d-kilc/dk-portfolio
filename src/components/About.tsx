@@ -1,5 +1,6 @@
 import { links } from '../content'
 import Cut from './Cut'
+import OutLink from './OutLink'
 
 const About = () => (
   <section id="about" aria-labelledby="about-title">
@@ -15,8 +16,8 @@ const About = () => (
       </div>
       <div class="on-field">
         <p>
-          Outside work I love cycling, <a href={links.letterboxd}>films</a>,{' '}
-          <a href={links.goodreads}>books</a>, puzzles, and sports.
+          Outside work I love cycling, <OutLink href={links.letterboxd}>films</OutLink>,{' '}
+          <OutLink href={links.goodreads}>books</OutLink>, puzzles, and sports.
         </p>
       </div>
     </div>
